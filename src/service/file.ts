@@ -136,6 +136,36 @@ export class FileService {
   }
 
   /**
+   * Returns a basic MIME type based on the file extension.
+   */
+  getMimeType(filename: string): string {
+    const ext = filename.split('.').pop()?.toLowerCase()
+    switch (ext) {
+      case 'webp':
+        return 'image/webp'
+      case 'png':
+        return 'image/png'
+      case 'jpg':
+      case 'jpeg':
+        return 'image/jpeg'
+      case 'gif':
+        return 'image/gif'
+      case 'svg':
+        return 'image/svg+xml'
+      case 'avif':
+        return 'image/avif'
+      case 'json':
+        return 'application/json'
+      case 'txt':
+        return 'text/plain'
+      case 'pdf':
+        return 'application/pdf'
+      default:
+        return 'application/octet-stream'
+    }
+  }
+
+  /**
    * Deletes a file from the data/files directory.
    */
   async deleteFile(filename: string): Promise<void> {

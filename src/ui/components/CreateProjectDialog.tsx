@@ -61,6 +61,7 @@ export function CreateProjectDialog({
     { id: string; url: string; file: File }[]
   >([])
   const [isChatLoading, setIsChatLoading] = useState(false)
+  const [isUploadingImage, setIsUploadingImage] = useState(false)
   const [isCreatingProject, setIsCreatingProject] = useState(false)
 
   const scrollAreaRef = useRef<HTMLDivElement>(null)
@@ -121,7 +122,7 @@ export function CreateProjectDialog({
       return
     }
 
-    setIsChatLoading(true)
+    setIsUploadingImage(true)
     try {
       for (const f of files) {
         const uploadRes = await client.assets.upload.$post({
@@ -143,7 +144,7 @@ export function CreateProjectDialog({
       console.error(error)
       toast.error('Failed to upload image')
     } finally {
-      setIsChatLoading(false)
+      setIsUploadingImage(false)
       // reset file input
       e.target.value = ''
     }
@@ -550,9 +551,17 @@ export function CreateProjectDialog({
                   onClick={() =>
                     document.getElementById('chat-image-upload')?.click()
                   }
-                  disabled={isChatLoading || attachedImages.length >= 5}
+                  disabled={
+                    isChatLoading ||
+                    isUploadingImage ||
+                    attachedImages.length >= 5
+                  }
                 >
-                  <ImageIcon className="h-4 w-4" />
+                  {isUploadingImage ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <ImageIcon className="h-4 w-4" />
+                  )}
                 </Button>
                 <input
                   id="chat-image-upload"
@@ -561,7 +570,11 @@ export function CreateProjectDialog({
                   multiple
                   className="hidden"
                   onChange={handleChatImageAttach}
-                  disabled={isChatLoading || attachedImages.length >= 5}
+                  disabled={
+                    isChatLoading ||
+                    isUploadingImage ||
+                    attachedImages.length >= 5
+                  }
                 />
 
                 <Input
@@ -572,7 +585,7 @@ export function CreateProjectDialog({
                   }
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
-                  disabled={isChatLoading}
+                  disabled={isChatLoading || isUploadingImage}
                   className="rounded-full px-4 h-10"
                 />
 
@@ -582,6 +595,7 @@ export function CreateProjectDialog({
                   className="shrink-0 rounded-full bg-primary"
                   disabled={
                     isChatLoading ||
+                    isUploadingImage ||
                     (!inputValue.trim() && attachedImages.length === 0)
                   }
                 >
