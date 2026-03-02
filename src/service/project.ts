@@ -9,19 +9,19 @@ export const projectService = {
       orderBy: { createdAt: 'desc' },
       include: {
         _count: {
-          select: { data: true, generations: true }
-        }
-      }
+          select: { data: true, generations: true },
+        },
+      },
     })
 
     // Fetch corresponding assets for cover images
-    const assetIds = projects.map(p => p.coverImageId).filter(Boolean) as string[]
+    const assetIds = projects.map((p) => p.coverImageId).filter(Boolean) as string[]
     const assets = await prisma.asset.findMany({ where: { id: { in: assetIds } } })
-    const assetMap = new Map(assets.map(a => [a.id, a]))
+    const assetMap = new Map(assets.map((a) => [a.id, a]))
 
-    return projects.map(p => ({
+    return projects.map((p) => ({
       ...p,
-      coverImage: p.coverImageId ? assetMap.get(p.coverImageId) || null : null
+      coverImage: p.coverImageId ? assetMap.get(p.coverImageId) || null : null,
     }))
   },
 

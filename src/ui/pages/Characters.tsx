@@ -31,7 +31,12 @@ export default function Characters() {
 
   // Use generic Data hook but filtering by 'Character' category
   // Destructure dataRef to attach to loading element
-  const { dataItems: items, loadingData: loading, resetData, dataRef } = useCategory(projectId, 'Character')
+  const {
+    dataItems: items,
+    loadingData: loading,
+    resetData,
+    dataRef,
+  } = useCategory(projectId, 'Character')
 
   return (
     <div className="w-full h-full px-4 flex flex-col text-slate-900 relative">

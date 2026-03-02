@@ -7,7 +7,7 @@ import { collectionService } from '../service/collection'
 const app = new Hono()
 
 const listSchema = z.object({
-  projectId: z.string()
+  projectId: z.string(),
 })
 
 // List
@@ -51,7 +51,7 @@ const createSchema = z.object({
   options: z.array(z.string()).default([]),
   maxCount: z.number().default(9),
   withImage: z.boolean().default(true),
-  projectId: z.string()
+  projectId: z.string(),
 })
 
 const createRoute = listRoute.post('/', zValidator('json', createSchema), async (c) => {

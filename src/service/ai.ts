@@ -2,6 +2,7 @@ import { GoogleGenAI } from '@google/genai'
 import OpenAI, { toFile } from 'openai'
 import { zodResponseFormat } from 'openai/helpers/zod'
 import { z } from 'zod'
+import { zodToJsonSchema } from 'zod-to-json-schema'
 import { settingService } from './setting'
 
 export interface AIPart {
@@ -12,10 +13,35 @@ export interface AIPart {
   }
 }
 
+export interface ChatMessage {
+  role: 'system' | 'user' | 'assistant'
+  content: string
+  images?: File[]
+}
+
+export interface ToolDefinition<T = any> {
+  name: string
+  description: string
+  schema: z.ZodType<T>
+}
+
+export interface ChatResult<T = any> {
+  reply?: string
+  toolCall?: {
+    name: string
+    arguments: T
+  }
+}
+
 // Generic AI service interface for flexibility
 export interface AIService {
   generateText<T>(prompt: string, images: File[], schema?: z.ZodType<T>, step?: string): Promise<T>
   generateImage(input: string | AIPart[], referenceImages?: File[], step?: string): Promise<string>
+  chatWithTools<T>(
+    messages: ChatMessage[],
+    tools: ToolDefinition<T>[],
+    step?: string,
+  ): Promise<ChatResult<T>>
 }
 
 // Configuration constants
@@ -89,6 +115,196 @@ export class UnifiedAIService implements AIService {
 
     // Fallback if format is unexpected
     return { provider: 'google', model: modelString }
+  }
+
+  async chatWithTools<T>(
+    messages: ChatMessage[],
+    tools: ToolDefinition<T>[],
+    step?: string,
+  ): Promise<ChatResult<T>> {
+    const { provider, model } = await this.getModelForStep(step)
+
+    if (provider === 'openai') {
+      return this.chatWithToolsOpenAI(model, messages, tools)
+    } else {
+      return this.chatWithToolsGoogle(model, messages, tools)
+    }
+  }
+
+  private async chatWithToolsOpenAI<T>(
+    model: string,
+    messages: ChatMessage[],
+    tools: ToolDefinition<T>[],
+  ): Promise<ChatResult<T>> {
+    const client = await this.getOpenAIClient()
+
+    const formattedMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = []
+
+    for (const msg of messages) {
+      if (msg.role === 'system') {
+        formattedMessages.push({ role: 'system', content: msg.content })
+      } else if (msg.role === 'user') {
+        if (!msg.images || msg.images.length === 0) {
+          formattedMessages.push({ role: 'user', content: msg.content })
+        } else {
+          const content: OpenAI.Chat.Completions.ChatCompletionContentPart[] = [
+            { type: 'text', text: msg.content },
+          ]
+          for (const image of msg.images) {
+            const buffer = await image.arrayBuffer()
+            const base64 = Buffer.from(buffer).toString('base64')
+            content.push({
+              type: 'image_url',
+              image_url: {
+                url: `data:${image.type};base64,${base64}`,
+              },
+            })
+          }
+          formattedMessages.push({ role: 'user', content })
+        }
+      } else if (msg.role === 'assistant') {
+        formattedMessages.push({ role: 'assistant', content: msg.content })
+      }
+    }
+
+    const openAiTools: OpenAI.Chat.Completions.ChatCompletionTool[] = tools.map((tool) => {
+      const parameters = zodToJsonSchema(tool.schema)
+      return {
+        type: 'function',
+        function: {
+          name: tool.name,
+          description: tool.description,
+          parameters: parameters as Record<string, unknown>,
+        },
+      }
+    })
+
+    const completion = await client.chat.completions.create({
+      model: model,
+      messages: formattedMessages,
+      tools: openAiTools.length > 0 ? openAiTools : undefined,
+    })
+
+    const message = completion.choices[0].message
+    const result: ChatResult<T> = {}
+
+    if (message.content) {
+      result.reply = message.content
+    }
+
+    if (message.tool_calls && message.tool_calls.length > 0) {
+      const toolCall = message.tool_calls[0]
+      try {
+        result.toolCall = {
+          name: toolCall.function.name,
+          arguments: JSON.parse(toolCall.function.arguments) as T,
+        }
+      } catch (e) {
+        console.error('Failed to parse tool arguments from OpenAI', toolCall.function.arguments)
+      }
+    }
+
+    return result
+  }
+
+  private async chatWithToolsGoogle<T>(
+    model: string,
+    messages: ChatMessage[],
+    tools: ToolDefinition<T>[],
+  ): Promise<ChatResult<T>> {
+    const client = await this.getGoogleClient()
+
+    // @google/genai format
+    const contents: any[] = []
+    let systemInstruction: string | undefined
+
+    for (const msg of messages) {
+      if (msg.role === 'system') {
+        // System instructions are handled differently in Gemini, often passed to the model config
+        systemInstruction = msg.content
+        continue
+      }
+
+      const parts: any[] = []
+      if (msg.content) {
+        parts.push({ text: msg.content })
+      }
+
+      if (msg.images) {
+        for (const image of msg.images) {
+          const buffer = await image.arrayBuffer()
+          const base64 = Buffer.from(buffer).toString('base64')
+          parts.push({
+            inlineData: {
+              mimeType: image.type,
+              data: base64,
+            },
+          })
+        }
+      }
+
+      contents.push({
+        role: msg.role === 'assistant' ? 'model' : 'user',
+        parts,
+      })
+    }
+
+    const googleTools: any[] = []
+    if (tools.length > 0) {
+      const functionDeclarations = tools.map((tool) => {
+        // Simple conversion for Google GenAI structure from zod json schema
+        // @ts-ignore
+        const jsonSchema = require('zod-to-json-schema').zodToJsonSchema(tool.schema)
+
+        // Google SDK expects standard JSON schema properties but might not fully support everything Zod outputs.
+        // We'll pass the base structure.
+        return {
+          name: tool.name,
+          description: tool.description,
+          parameters: {
+            type: 'OBJECT', // Gemini requires uppercase type for root
+            properties: jsonSchema.properties,
+            required: jsonSchema.required,
+          },
+        }
+      })
+
+      googleTools.push({ functionDeclarations })
+    }
+
+    const config: any = {}
+    if (systemInstruction) {
+      config.systemInstruction = systemInstruction
+    }
+    if (googleTools.length > 0) {
+      config.tools = googleTools
+    }
+
+    const result = await client.models.generateContent({
+      model: model,
+      contents,
+      config,
+    })
+
+    const response: ChatResult<T> = {}
+    const candidate = result.candidates?.[0]
+
+    // Collect text from parts
+    const textParts = candidate?.content?.parts?.filter((p) => 'text' in p).map((p) => p.text) || []
+    if (textParts.length > 0) {
+      response.reply = textParts.join('\n')
+    }
+
+    // Check for tool calls
+    const toolCallPart = candidate?.content?.parts?.find((p) => 'functionCall' in p)
+    if (toolCallPart && toolCallPart.functionCall) {
+      response.toolCall = {
+        name: toolCallPart.functionCall.name,
+        arguments: toolCallPart.functionCall.args as T,
+      }
+    }
+
+    return response
   }
 
   async generateText<T>(

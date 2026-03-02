@@ -11,7 +11,7 @@ export default function ProjectList() {
   const [isLoading, setIsLoading] = useState(true)
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [editProject, setEditProject] = useState<any | null>(null)
-  
+
   const loadProjects = async () => {
     try {
       const res = await client.projects.$get()
@@ -33,7 +33,8 @@ export default function ProjectList() {
 
   const handleDelete = async (id: string, e: React.MouseEvent) => {
     e.preventDefault()
-    if (!confirm('Are you sure you want to delete this project? All associated data will be lost.')) return
+    if (!confirm('Are you sure you want to delete this project? All associated data will be lost.'))
+      return
 
     try {
       const res = await client.projects[':id'].$delete({ param: { id } })
@@ -60,10 +61,12 @@ export default function ProjectList() {
           <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
           <p className="text-muted-foreground mt-1">Manage your workspaces and collections.</p>
         </div>
-        <Button onClick={() => {
-          setEditProject(null)
-          setIsCreateOpen(true)
-        }}>
+        <Button
+          onClick={() => {
+            setEditProject(null)
+            setIsCreateOpen(true)
+          }}
+        >
           <Plus className="mr-2 h-4 w-4" />
           New Project
         </Button>

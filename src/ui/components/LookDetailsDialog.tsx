@@ -1,18 +1,9 @@
 import { InferResponseType } from 'hono/client'
-import {
-  Download,
-  Eye,
-  MoreHorizontal,
-} from 'lucide-react'
+import { Download, Eye, MoreHorizontal } from 'lucide-react'
 import React, { useState } from 'react'
 import { client } from '../client'
 import { Button } from './ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from './ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,7 +14,9 @@ import { ScrollArea } from './ui/scroll-area'
 
 // Use new type for generation
 // @ts-ignore
-type GenerationItem = InferResponseType<typeof client.data[':id']['generations']['$get']>['items'][number]
+type GenerationItem = InferResponseType<
+  (typeof client.data)[':id']['generations']['$get']
+>['items'][number]
 
 interface LookDetailsDialogProps {
   open: boolean
@@ -42,16 +35,18 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
 
   // Extract character, pose, expression, equipment from `data` array
   // @ts-ignore
-  const character = generation.data.find(d => d.data.category.name === 'Character')?.data
+  const character = generation.data.find((d) => d.data.category.name === 'Character')?.data
   // @ts-ignore
-  const pose = generation.data.find(d => d.data.category.name === 'Pose')?.data
+  const pose = generation.data.find((d) => d.data.category.name === 'Pose')?.data
   // @ts-ignore
-  const expression = generation.data.find(d => d.data.category.name === 'Expression')?.data
+  const expression = generation.data.find((d) => d.data.category.name === 'Expression')?.data
   // @ts-ignore
-  const equipments = generation.data.filter(d =>
-      !['Character', 'Pose', 'Expression'].includes(d.data.category.name)
+  const equipments = generation.data
+    .filter(
+      (d) => !['Character', 'Pose', 'Expression'].includes(d.data.category.name),
       // @ts-ignore
-  ).map(d => d.data)
+    )
+    .map((d) => d.data)
 
   const handleDownload = () => {
     if (generation.image?.path) {
@@ -187,15 +182,13 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs text-stone-400 uppercase">Pose</p>
-                        <p className="text-sm font-medium text-stone-800 truncate">
-                          {pose.name}
-                        </p>
+                        <p className="text-sm font-medium text-stone-800 truncate">{pose.name}</p>
                       </div>
                     </div>
                   )}
 
-                   {/* Expression */}
-                   {expression && (
+                  {/* Expression */}
+                  {expression && (
                     <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-stone-50 transition-colors">
                       <div className="w-10 h-10 rounded-full bg-stone-100 overflow-hidden border border-stone-200 shrink-0">
                         {expression.image?.path && (
@@ -238,9 +231,7 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium text-stone-800 truncate">
-                            {item.name}
-                          </p>
+                          <p className="text-sm font-medium text-stone-800 truncate">{item.name}</p>
                           <p className="text-[10px] text-stone-400 uppercase truncate">
                             {item.option}
                           </p>

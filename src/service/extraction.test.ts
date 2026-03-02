@@ -22,7 +22,7 @@ const prismaMock = {
         options: '["Heavy", "Light"]',
         maxCount: 9,
         enabled: true,
-      }
+      },
     ]),
     findFirst: mock(async () => ({
       id: 'cat-1',
@@ -31,11 +31,11 @@ const prismaMock = {
     })),
   },
   asset: {
-    findUnique: mock(async () => null)
+    findUnique: mock(async () => null),
   },
   setting: {
-    findUnique: mock(async () => null)
-  }
+    findUnique: mock(async () => null),
+  },
 }
 
 mock.module('../db', () => ({

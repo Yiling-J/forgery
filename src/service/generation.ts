@@ -5,33 +5,29 @@ import { aiService, type AIPart } from './ai'
 import { assetService } from './asset'
 
 export class GenerationService {
-  async createGeneration(
-    dataIds: string[],
-    projectId: string,
-    userPrompt?: string
-  ) {
+  async createGeneration(dataIds: string[], projectId: string, userPrompt?: string) {
     // 1. Fetch all data items with their images and categories
     const dataItems = await prisma.data.findMany({
       where: { id: { in: dataIds } },
       include: {
-          image: true,
-          category: true
+        image: true,
+        category: true,
       },
     })
 
     if (dataItems.length !== dataIds.length) {
-        throw new Error('Some items were not found')
+      throw new Error('Some items were not found')
     }
 
     // Identify Character (Base)
-    const character = dataItems.find(d => d.category.name === 'Character')
+    const character = dataItems.find((d) => d.category.name === 'Character')
     if (!character) {
-        throw new Error('No character selected as base')
+      throw new Error('No character selected as base')
     }
 
     // Identify Modifiers (Equipment, Pose, Expression)
     // We treat everything else as a modifier
-    const modifiers = dataItems.filter(d => d.id !== character.id)
+    const modifiers = dataItems.filter((d) => d.id !== character.id)
 
     // 2. Construct parts
     const parts: AIPart[] = []
@@ -56,37 +52,39 @@ export class GenerationService {
     let expressionInstruction = '7. Maintain the facial expression of the Base Character.'
 
     for (const item of modifiers) {
-        if (!item.image) continue;
+      if (!item.image) continue
 
-        const itemPath = join('data/files', item.image.path)
-        const itemFile = Bun.file(itemPath)
-        const itemBuffer = await itemFile.arrayBuffer()
-        const itemBase64 = Buffer.from(itemBuffer).toString('base64')
+      const itemPath = join('data/files', item.image.path)
+      const itemFile = Bun.file(itemPath)
+      const itemBuffer = await itemFile.arrayBuffer()
+      const itemBase64 = Buffer.from(itemBuffer).toString('base64')
 
+      parts.push({
+        inlineData: {
+          mimeType: item.image.type,
+          data: itemBase64,
+        },
+      })
+
+      if (item.category.name === 'Pose') {
+        parts.push({ text: 'Target Pose Reference' })
+        poseInstruction =
+          "6. Use the 'Target Pose Reference' image for the character's pose and angle."
+      } else if (item.category.name === 'Expression') {
+        parts.push({ text: 'Target Expression Reference' })
+        expressionInstruction =
+          "7. Use the 'Target Expression Reference' image for the character's facial expression."
+      } else {
+        // Equipment or other
         parts.push({
-            inlineData: {
-                mimeType: item.image.type,
-                data: itemBase64,
-            }
-        })
-
-        if (item.category.name === 'Pose') {
-             parts.push({ text: 'Target Pose Reference' })
-             poseInstruction = "6. Use the 'Target Pose Reference' image for the character's pose and angle."
-        } else if (item.category.name === 'Expression') {
-             parts.push({ text: 'Target Expression Reference' })
-             expressionInstruction = "7. Use the 'Target Expression Reference' image for the character's facial expression."
-        } else {
-             // Equipment or other
-             parts.push({
-                text: `
+          text: `
 Equipment to equip:
 name: ${item.name}
 description: ${item.description}
 category: ${item.option || item.category.name}
 `,
-              })
-        }
+        })
+      }
     }
 
     let prompt = `
@@ -144,33 +142,30 @@ category: ${item.option || item.category.name}
         userPrompt: userPrompt,
         // Create GenerationData links for ALL items (Character + Modifiers)
         data: {
-            create: dataItems.map(d => ({
-                dataId: d.id
-            }))
-        }
+          create: dataItems.map((d) => ({
+            dataId: d.id,
+          })),
+        },
       },
       include: {
         image: true,
         data: {
-            include: {
-                data: {
-                    include: {
-                        image: true,
-                        category: true // Include Category for result if needed immediately
-                    }
-                }
-            }
-        }
+          include: {
+            data: {
+              include: {
+                image: true,
+                category: true, // Include Category for result if needed immediately
+              },
+            },
+          },
+        },
       },
     })
 
     return generation
   }
 
-  async listGenerations(
-    projectId: string,
-    pagination: { page: number; limit: number }
-  ) {
+  async listGenerations(projectId: string, pagination: { page: number; limit: number }) {
     const { page, limit } = pagination
     const skip = (page - 1) * limit
     const where: Prisma.GenerationWhereInput = { projectId }
@@ -185,14 +180,14 @@ category: ${item.option || item.category.name}
           image: true,
           data: {
             include: {
-                data: {
-                    include: {
-                        image: true,
-                        category: true
-                    }
-                }
-            }
-          }
+              data: {
+                include: {
+                  image: true,
+                  category: true,
+                },
+              },
+            },
+          },
         },
         orderBy: {
           id: 'desc',
@@ -212,7 +207,7 @@ category: ${item.option || item.category.name}
 
     // Delete relation records first (not strictly needed with cascading deletes, but safe)
     await prisma.generationData.deleteMany({
-        where: { generationId: id }
+      where: { generationId: id },
     })
 
     // Delete generation record

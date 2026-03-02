@@ -32,11 +32,7 @@ const route = app
   .post('/', zValidator('json', createSchema), async (c) => {
     const { dataIds, projectId, userPrompt } = c.req.valid('json')
     try {
-      const result = await generationService.createGeneration(
-        dataIds,
-        projectId,
-        userPrompt
-      )
+      const result = await generationService.createGeneration(dataIds, projectId, userPrompt)
       return c.json(result, 201)
     } catch (e) {
       console.error('Failed to create generation', e)

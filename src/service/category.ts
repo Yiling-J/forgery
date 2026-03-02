@@ -5,7 +5,7 @@ export class CategoryService {
   async listCategories(projectId: string) {
     return prisma.category.findMany({
       where: { projectId },
-      orderBy: { name: 'asc' }
+      orderBy: { name: 'asc' },
     })
   }
 
@@ -25,20 +25,23 @@ export class CategoryService {
     return prisma.category.delete({ where: { id } })
   }
 
-  async listDataByCategory(categoryId: string, params: {
-    page?: number
-    limit?: number
-    option?: string
-  }) {
+  async listDataByCategory(
+    categoryId: string,
+    params: {
+      page?: number
+      limit?: number
+      option?: string
+    },
+  ) {
     const page = params.page || 1
     const limit = params.limit || 20
     const skip = (page - 1) * limit
 
     const where: Prisma.DataWhereInput = {
-        categoryId
+      categoryId,
     }
     if (params.option) {
-        where.option = params.option
+      where.option = params.option
     }
 
     const [items, total] = await Promise.all([
@@ -47,9 +50,9 @@ export class CategoryService {
         skip,
         take: limit,
         orderBy: { createdAt: 'desc' },
-        include: { image: true }
+        include: { image: true },
       }),
-      prisma.data.count({ where })
+      prisma.data.count({ where }),
     ])
 
     return {
@@ -57,7 +60,7 @@ export class CategoryService {
       total,
       page,
       limit,
-      totalPages: Math.ceil(total / limit)
+      totalPages: Math.ceil(total / limit),
     }
   }
 }

@@ -5,13 +5,7 @@ import { toast } from 'sonner'
 import { client } from '../client'
 import { Category, CollectionItem } from '../hooks/use-category'
 import { Button } from './ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from './ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from './ui/dialog'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { ScrollArea } from './ui/scroll-area'
@@ -118,9 +112,7 @@ export const CollectionDialog: React.FC<CollectionDialogProps> = ({
   }
 
   const toggleItem = (id: string) => {
-    setSelectedItems((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id],
-    )
+    setSelectedItems((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]))
   }
 
   const filteredItems = availableItems.filter((item) =>
@@ -131,9 +123,7 @@ export const CollectionDialog: React.FC<CollectionDialogProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl h-[80vh] flex flex-col p-0 gap-0 bg-white">
         <DialogHeader className="px-6 py-4 border-b shrink-0">
-          <DialogTitle>
-            {collection ? 'Edit Collection' : 'Create Collection'}
-          </DialogTitle>
+          <DialogTitle>{collection ? 'Edit Collection' : 'Create Collection'}</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-1 overflow-hidden flex-row">
@@ -175,9 +165,7 @@ export const CollectionDialog: React.FC<CollectionDialogProps> = ({
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="max-w-xs"
               />
-              <span className="text-sm text-slate-500">
-                {selectedItems.length} selected
-              </span>
+              <span className="text-sm text-slate-500">{selectedItems.length} selected</span>
             </div>
             <ScrollArea className="flex-1 p-4">
               <div className="grid grid-cols-4 gap-4">
@@ -201,9 +189,7 @@ export const CollectionDialog: React.FC<CollectionDialogProps> = ({
                         />
                       )}
                       <div className="absolute inset-x-0 bottom-0 bg-black/60 p-2">
-                        <p className="text-xs text-white truncate font-medium">
-                          {item.name}
-                        </p>
+                        <p className="text-xs text-white truncate font-medium">{item.name}</p>
                       </div>
                       {isSelected && (
                         <div className="absolute top-2 right-2 bg-cyan-500 text-white rounded-full p-1">

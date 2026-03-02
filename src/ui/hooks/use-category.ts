@@ -8,10 +8,12 @@ type CategoryResponse = InferResponseType<typeof client.categories.$get>
 export type Category = CategoryResponse[number]
 
 // Data Item Type
-type DataListResponse = InferResponseType<typeof client.categories[':id']['data']['$get']>
+type DataListResponse = InferResponseType<(typeof client.categories)[':id']['data']['$get']>
 export type DataItem = DataListResponse['items'][number]
 
-type CollectionListResponse = InferResponseType<typeof client.categories[':id']['collections']['$get']>
+type CollectionListResponse = InferResponseType<
+  (typeof client.categories)[':id']['collections']['$get']
+>
 export type CollectionItem = CollectionListResponse[number]
 
 export function useCategory(projectId: string | undefined, categoryName: string) {
@@ -30,9 +32,9 @@ export function useCategory(projectId: string | undefined, categoryName: string)
         const categories = await res.json()
         const cat = categories.find((c) => c.name === categoryName)
         if (cat) {
-            setCategory(cat)
+          setCategory(cat)
         } else {
-            console.warn(`Category ${categoryName} not found in`, categories)
+          console.warn(`Category ${categoryName} not found in`, categories)
         }
       }
     } catch (e) {
@@ -67,15 +69,15 @@ export function useCategory(projectId: string | undefined, categoryName: string)
 
       try {
         const res = await client.categories[':id'].data.$get({
-            param: { id: category.id },
-            query,
+          param: { id: category.id },
+          query,
         })
         if (res.ok) {
-            const data = await res.json()
-            return data.items
+          const data = await res.json()
+          return data.items
         }
-      } catch(e) {
-          console.error('Failed to fetch data items', e)
+      } catch (e) {
+        console.error('Failed to fetch data items', e)
       }
       return []
     },
@@ -95,17 +97,17 @@ export function useCategory(projectId: string | undefined, categoryName: string)
 
       try {
         const res = await client.categories[':id'].collections.$get({
-            param: { id: category.id },
-            query: {
+          param: { id: category.id },
+          query: {
             page: page.toString(),
             limit: limit.toString(),
-        },
+          },
         })
         if (res.ok) {
-            return await res.json()
+          return await res.json()
         }
-      } catch(e) {
-          console.error('Failed to fetch collections', e)
+      } catch (e) {
+        console.error('Failed to fetch collections', e)
       }
       return []
     },

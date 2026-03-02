@@ -6,8 +6,8 @@ export class DataService {
 
   async getData(id: string) {
     return prisma.data.findUnique({
-        where: { id },
-        include: { image: true, category: true }
+      where: { id },
+      include: { image: true, category: true },
     })
   }
 
@@ -23,19 +23,16 @@ export class DataService {
     return prisma.data.delete({ where: { id } })
   }
 
-  async listGenerations(
-    id: string,
-    pagination: { page: number; limit: number }
-  ) {
+  async listGenerations(id: string, pagination: { page: number; limit: number }) {
     const { page, limit } = pagination
     const skip = (page - 1) * limit
 
     const where: Prisma.GenerationWhereInput = {
       data: {
         some: {
-          dataId: id
-        }
-      }
+          dataId: id,
+        },
+      },
     }
 
     const [total, items] = await Promise.all([
@@ -47,15 +44,15 @@ export class DataService {
         include: {
           image: true,
           data: {
-             include: {
-                 data: {
-                     include: {
-                         image: true,
-                         category: true
-                     }
-                 }
-             }
-          }
+            include: {
+              data: {
+                include: {
+                  image: true,
+                  category: true,
+                },
+              },
+            },
+          },
         },
         orderBy: {
           id: 'desc',

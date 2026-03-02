@@ -20,40 +20,42 @@ export function AppSidebar() {
   const [isBackupOpen, setIsBackupOpen] = useState(false)
 
   // Project specific items
-  const projectItems = projectId ? [
-    {
-      title: 'Characters',
-      url: `/projects/${projectId}/characters`,
-      icon: Crown,
-    },
-    {
-      title: 'Equipments',
-      url: `/projects/${projectId}/equipments`,
-      icon: Shirt,
-    },
-    {
-      title: 'Poses',
-      url: `/projects/${projectId}/poses`,
-      icon: Frame,
-    },
-    {
-      title: 'Expressions',
-      url: `/projects/${projectId}/expressions`,
-      icon: Smile,
-    },
-    {
-      title: 'Categories',
-      url: `/projects/${projectId}/categories`,
-      icon: Layers,
-    },
-  ] : []
+  const projectItems = projectId
+    ? [
+        {
+          title: 'Characters',
+          url: `/projects/${projectId}/characters`,
+          icon: Crown,
+        },
+        {
+          title: 'Equipments',
+          url: `/projects/${projectId}/equipments`,
+          icon: Shirt,
+        },
+        {
+          title: 'Poses',
+          url: `/projects/${projectId}/poses`,
+          icon: Frame,
+        },
+        {
+          title: 'Expressions',
+          url: `/projects/${projectId}/expressions`,
+          icon: Smile,
+        },
+        {
+          title: 'Categories',
+          url: `/projects/${projectId}/categories`,
+          icon: Layers,
+        },
+      ]
+    : []
 
   const globalItems = [
     {
       title: 'Settings',
       url: '/settings',
       icon: Settings,
-    }
+    },
   ]
 
   return (
@@ -75,7 +77,7 @@ export function AppSidebar() {
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                
+
                 {projectItems.map((item) => (
                   <SidebarMenuItem key={item.title} className="mb-3">
                     <SidebarMenuButton
@@ -100,7 +102,9 @@ export function AppSidebar() {
                     >
                       <Link to={item.url} className="flex flex-col items-center justify-center">
                         <item.icon className="!h-6 !w-6 mb-1 text-muted-foreground" />
-                        <span className="text-xs font-medium text-muted-foreground">{item.title}</span>
+                        <span className="text-xs font-medium text-muted-foreground">
+                          {item.title}
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

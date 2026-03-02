@@ -61,7 +61,7 @@ export const CreateCharacterDialog: React.FC<CreateCharacterDialogProps> = ({
       const categoriesRes = await client.categories.$get({ query: { projectId } })
       if (!categoriesRes.ok) throw new Error('Failed to fetch categories')
       const categories = await categoriesRes.json()
-      const charCategory = categories.find(c => c.name === 'Character')
+      const charCategory = categories.find((c) => c.name === 'Character')
       if (!charCategory) throw new Error('Character category not found')
 
       // 2. Create Data
@@ -71,7 +71,7 @@ export const CreateCharacterDialog: React.FC<CreateCharacterDialogProps> = ({
           description,
           imageId: asset.id,
           categoryId: charCategory.id,
-          projectId
+          projectId,
         },
       })
 

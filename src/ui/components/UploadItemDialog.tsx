@@ -4,13 +4,7 @@ import { toast } from 'sonner'
 import { client } from '../client'
 import { Category } from '../hooks/use-category'
 import { Button } from './ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from './ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from './ui/dialog'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { Textarea } from './ui/textarea'
@@ -120,10 +114,10 @@ export const UploadItemDialog: React.FC<UploadItemDialogProps> = ({
       // `analyze` saves file and returns path.
 
       const res = await client.extract.analyze.$post({
-          form: {
-              image: file,
-              category: category.name
-          }
+        form: {
+          image: file,
+          category: category.name,
+        },
       })
 
       if (!res.ok || !res.body) throw new Error('Upload failed')
@@ -133,15 +127,15 @@ export const UploadItemDialog: React.FC<UploadItemDialogProps> = ({
       let imagePath = ''
 
       while (true) {
-          const { done, value } = await reader.read()
-          if (done) break
-          const text = decoder.decode(value)
-          // Parse SSE to find imagePath
-          const match = text.match(/"imagePath":"([^"]+)"/)
-          if (match) {
-              imagePath = match[1]
-              break // We got the path, we can stop reading (aborting analysis)
-          }
+        const { done, value } = await reader.read()
+        if (done) break
+        const text = decoder.decode(value)
+        // Parse SSE to find imagePath
+        const match = text.match(/"imagePath":"([^"]+)"/)
+        if (match) {
+          imagePath = match[1]
+          break // We got the path, we can stop reading (aborting analysis)
+        }
       }
       reader.cancel()
 
@@ -184,17 +178,11 @@ export const UploadItemDialog: React.FC<UploadItemDialogProps> = ({
               onClick={() => fileInputRef.current?.click()}
             >
               {preview ? (
-                <img
-                  src={preview}
-                  alt="Preview"
-                  className="w-full h-full object-contain"
-                />
+                <img src={preview} alt="Preview" className="w-full h-full object-contain" />
               ) : (
                 <>
                   <Upload className="w-8 h-8 text-slate-400 mb-2" />
-                  <p className="text-sm text-slate-500 font-medium">
-                    Click to upload
-                  </p>
+                  <p className="text-sm text-slate-500 font-medium">Click to upload</p>
                 </>
               )}
               <input
@@ -209,11 +197,7 @@ export const UploadItemDialog: React.FC<UploadItemDialogProps> = ({
 
           <div className="space-y-2">
             <Label>Name</Label>
-            <Input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Item Name"
-            />
+            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Item Name" />
           </div>
 
           {category.options.length > 0 && (

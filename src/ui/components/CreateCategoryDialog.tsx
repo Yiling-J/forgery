@@ -95,7 +95,10 @@ export function CreateCategoryDialog({ open, onOpenChange, onCreated }: CreateCa
 
     setLoading(true)
     try {
-      const optionsArray = options.split(',').map((s) => s.trim()).filter(Boolean)
+      const optionsArray = options
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
 
       const res = await client.categories.$post({
         json: {

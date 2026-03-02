@@ -18,9 +18,11 @@ import {
 import { ScrollArea } from '../components/ui/scroll-area'
 
 // Use new APIs
-type DataItem = InferResponseType<typeof client.data[':id']['$get']>
+type DataItem = InferResponseType<(typeof client.data)[':id']['$get']>
 // @ts-ignore
-type GenerationItem = InferResponseType<typeof client.data[':id']['generations']['$get']>['items'][number]
+type GenerationItem = InferResponseType<
+  (typeof client.data)[':id']['generations']['$get']
+>['items'][number]
 
 export default function DataDetailPage() {
   const { id } = useParams<{ id: string; projectId: string }>()
