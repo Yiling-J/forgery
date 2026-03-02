@@ -73,7 +73,11 @@ describe('FileService', () => {
   })
 
   test('saveBuffer saves a buffer and converts to webp if mimeType is image', async () => {
-    const result = await fileService.saveBuffer(VALID_PNG_BUFFER, 'test.png', 'image/png')
+    const result = await fileService.saveBuffer(
+      VALID_PNG_BUFFER,
+      'test.png',
+      'image/png',
+    )
 
     expect(result.filename).toBe('test-ulid.webp')
     expect(result.mimeType).toBe('image/webp')

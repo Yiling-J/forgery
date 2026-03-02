@@ -2,7 +2,11 @@ import { Outlet } from 'react-router-dom'
 import { AppSidebar } from './components/AppSidebar'
 import { Icons } from './components/Icons'
 import { Separator } from './components/ui/separator'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from './components/ui/sidebar'
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from './components/ui/sidebar'
 import { Toaster } from './components/ui/sonner'
 
 export default function Layout() {

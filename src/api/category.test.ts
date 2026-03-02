@@ -86,7 +86,10 @@ describe('Category API', () => {
   })
 
   test('GET /:id/data should list data', async () => {
-    categoryServiceMock.listDataByCategory.mockResolvedValueOnce({ items: [], total: 0 })
+    categoryServiceMock.listDataByCategory.mockResolvedValueOnce({
+      items: [],
+      total: 0,
+    })
 
     const res = await app.request('/1/data?page=1&limit=10&option=opt1')
     expect(res.status).toBe(200)

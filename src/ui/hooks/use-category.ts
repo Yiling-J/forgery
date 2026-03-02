@@ -8,7 +8,9 @@ type CategoryResponse = InferResponseType<typeof client.categories.$get>
 export type Category = CategoryResponse[number]
 
 // Data Item Type
-type DataListResponse = InferResponseType<(typeof client.categories)[':id']['data']['$get']>
+type DataListResponse = InferResponseType<
+  (typeof client.categories)[':id']['data']['$get']
+>
 export type DataItem = DataListResponse['items'][number]
 
 type CollectionListResponse = InferResponseType<
@@ -16,7 +18,10 @@ type CollectionListResponse = InferResponseType<
 >
 export type CollectionItem = CollectionListResponse[number]
 
-export function useCategory(projectId: string | undefined, categoryName: string) {
+export function useCategory(
+  projectId: string | undefined,
+  categoryName: string,
+) {
   const [category, setCategory] = useState<Category | null>(null)
   const [loadingCategory, setLoadingCategory] = useState(true)
   const [selectedOption, setSelectedOption] = useState<string | null>(null)

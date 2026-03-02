@@ -80,7 +80,9 @@ The value for each key must be either a single item object or an array of item o
     const responseSchema = z.object(schemaShape)
 
     const file =
-      typeof fileOrPath === 'string' ? (Bun.file(fileOrPath) as unknown as File) : fileOrPath
+      typeof fileOrPath === 'string'
+        ? (Bun.file(fileOrPath) as unknown as File)
+        : fileOrPath
 
     try {
       const result = await aiService.generateText(
@@ -107,7 +109,9 @@ The value for each key must be either a single item object or an array of item o
     model?: string,
   ): Promise<string> {
     // 1. Get Category Prompt
-    const category = await prisma.category.findFirst({ where: { name: categoryName } })
+    const category = await prisma.category.findFirst({
+      where: { name: categoryName },
+    })
     if (!category) throw new Error(`Category ${categoryName} not found`)
 
     let imagePromptConfig: { text: string; imageIds: string[] }
@@ -122,17 +126,25 @@ The value for each key must be either a single item object or an array of item o
 
     // 2. Handlebars replacement
     for (const [key, value] of Object.entries(variables)) {
-      promptText = promptText.replace(new RegExp(`{{${key}}}`, 'g'), value || '')
+      promptText = promptText.replace(
+        new RegExp(`{{${key}}}`, 'g'),
+        value || '',
+      )
     }
     // Remove unused variables
     promptText = promptText.replace(/{{.*?}}/g, '')
 
     const file =
-      typeof fileOrPath === 'string' ? (Bun.file(fileOrPath) as unknown as File) : fileOrPath
+      typeof fileOrPath === 'string'
+        ? (Bun.file(fileOrPath) as unknown as File)
+        : fileOrPath
 
     // 3. Load reference images
     const referenceImages: File[] = []
-    if (imagePromptConfig.imageIds && Array.isArray(imagePromptConfig.imageIds)) {
+    if (
+      imagePromptConfig.imageIds &&
+      Array.isArray(imagePromptConfig.imageIds)
+    ) {
       for (const assetId of imagePromptConfig.imageIds) {
         const asset = await prisma.asset.findUnique({ where: { id: assetId } })
         if (asset) {
@@ -154,7 +166,11 @@ The value for each key must be either a single item object or an array of item o
       }
     }
 
-    return aiService.generateImage(promptText, [file, ...referenceImages], modelToUse)
+    return aiService.generateImage(
+      promptText,
+      [file, ...referenceImages],
+      modelToUse,
+    )
   }
 }
 

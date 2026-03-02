@@ -35,17 +35,26 @@ const route = app
       try {
         await stream.writeSSE({
           event: 'status',
-          data: JSON.stringify({ status: 'analyzing', message: 'Uploading image...' }),
+          data: JSON.stringify({
+            status: 'analyzing',
+            message: 'Uploading image...',
+          }),
         })
 
         const savedFile = await fileService.saveFile(file)
 
         await stream.writeSSE({
           event: 'status',
-          data: JSON.stringify({ status: 'analyzing', message: 'Analyzing character assets...' }),
+          data: JSON.stringify({
+            status: 'analyzing',
+            message: 'Analyzing character assets...',
+          }),
         })
 
-        const results = await extractionService.analyzeImage(savedFile.path, category)
+        const results = await extractionService.analyzeImage(
+          savedFile.path,
+          category,
+        )
 
         await stream.writeSSE({
           event: 'complete',
@@ -65,8 +74,16 @@ const route = app
     })
   })
   .post('/item', zValidator('json', itemExtractSchema), async (c) => {
-    const { imagePath, name, description, category, option, model, hint, previousDataId } =
-      c.req.valid('json')
+    const {
+      imagePath,
+      name,
+      description,
+      category,
+      option,
+      model,
+      hint,
+      previousDataId,
+    } = c.req.valid('json')
 
     try {
       // Extract asset
@@ -88,7 +105,9 @@ const route = app
       })
 
       // Get Category ID
-      const categoryRecord = await prisma.category.findFirst({ where: { name: category } })
+      const categoryRecord = await prisma.category.findFirst({
+        where: { name: category },
+      })
       if (!categoryRecord) {
         throw new Error(`Category ${category} not found`)
       }
@@ -106,7 +125,10 @@ const route = app
             image: { connect: { id: assetRecord.id } },
           })
         } catch (e) {
-          console.warn(`Failed to update previous data ${previousDataId}, creating new one`, e)
+          console.warn(
+            `Failed to update previous data ${previousDataId}, creating new one`,
+            e,
+          )
           dataItem = await dataService.createData({
             name,
             description,

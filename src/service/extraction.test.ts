@@ -79,10 +79,14 @@ describe('ExtractionService', () => {
     const name = 'Magic Helmet'
     const category = 'Headwear'
 
-    const result = await extractionService.extractAsset(file, category, { name })
+    const result = await extractionService.extractAsset(file, category, {
+      name,
+    })
 
     expect(result).toBe('data:image/png;base64,mockImage')
-    expect(prismaMock.category.findFirst).toHaveBeenCalledWith({ where: { name: category } })
+    expect(prismaMock.category.findFirst).toHaveBeenCalledWith({
+      where: { name: category },
+    })
     expect(generateImageMock).toHaveBeenCalled()
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

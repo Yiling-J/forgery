@@ -35,7 +35,9 @@ describe('Restore API', () => {
   })
 
   test('POST / should handle restore failure', async () => {
-    mockBackupService.restoreBackup.mockRejectedValueOnce(new Error('Test Error'))
+    mockBackupService.restoreBackup.mockRejectedValueOnce(
+      new Error('Test Error'),
+    )
 
     const file = new File(['test'], 'backup.tar', { type: 'application/x-tar' })
     const res = await restore.request('/', {

@@ -15,22 +15,26 @@ const createSchema = z.object({
   projectId: z.string(),
 })
 
-const createRoute = app.post('/', zValidator('json', createSchema), async (c) => {
-  const { categoryId, imageId, projectId, ...rest } = c.req.valid('json')
+const createRoute = app.post(
+  '/',
+  zValidator('json', createSchema),
+  async (c) => {
+    const { categoryId, imageId, projectId, ...rest } = c.req.valid('json')
 
-  try {
-    const result = await dataService.createData({
-      ...rest,
-      project: { connect: { id: projectId } },
-      category: { connect: { id: categoryId } },
-      image: imageId ? { connect: { id: imageId } } : undefined,
-    })
-    return c.json(result, 201)
-  } catch (e) {
-    console.error('Failed to create data', e)
-    return c.json({ error: 'Failed to create data' }, 500)
-  }
-})
+    try {
+      const result = await dataService.createData({
+        ...rest,
+        project: { connect: { id: projectId } },
+        category: { connect: { id: categoryId } },
+        image: imageId ? { connect: { id: imageId } } : undefined,
+      })
+      return c.json(result, 201)
+    } catch (e) {
+      console.error('Failed to create data', e)
+      return c.json({ error: 'Failed to create data' }, 500)
+    }
+  },
+)
 
 // Update
 const updateSchema = z.object({
@@ -41,22 +45,26 @@ const updateSchema = z.object({
   categoryId: z.string().optional(),
 })
 
-const updateRoute = createRoute.patch('/:id', zValidator('json', updateSchema), async (c) => {
-  const { id } = c.req.param()
-  const { categoryId, imageId, ...rest } = c.req.valid('json')
+const updateRoute = createRoute.patch(
+  '/:id',
+  zValidator('json', updateSchema),
+  async (c) => {
+    const { id } = c.req.param()
+    const { categoryId, imageId, ...rest } = c.req.valid('json')
 
-  try {
-    const result = await dataService.updateData(id, {
-      ...rest,
-      category: categoryId ? { connect: { id: categoryId } } : undefined,
-      image: imageId ? { connect: { id: imageId } } : undefined,
-    })
-    return c.json(result)
-  } catch (e) {
-    console.error('Failed to update data', e)
-    return c.json({ error: 'Failed to update data' }, 500)
-  }
-})
+    try {
+      const result = await dataService.updateData(id, {
+        ...rest,
+        category: categoryId ? { connect: { id: categoryId } } : undefined,
+        image: imageId ? { connect: { id: imageId } } : undefined,
+      })
+      return c.json(result)
+    } catch (e) {
+      console.error('Failed to update data', e)
+      return c.json({ error: 'Failed to update data' }, 500)
+    }
+  },
+)
 
 // Delete
 const deleteRoute = updateRoute.delete('/:id', async (c) => {

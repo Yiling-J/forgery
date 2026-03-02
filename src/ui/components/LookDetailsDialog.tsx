@@ -35,15 +35,22 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
 
   // Extract character, pose, expression, equipment from `data` array
   // @ts-ignore
-  const character = generation.data.find((d) => d.data.category.name === 'Character')?.data
+  const character = generation.data.find(
+    (d) => d.data.category.name === 'Character',
+  )?.data
   // @ts-ignore
-  const pose = generation.data.find((d) => d.data.category.name === 'Pose')?.data
+  const pose = generation.data.find(
+    (d) => d.data.category.name === 'Pose',
+  )?.data
   // @ts-ignore
-  const expression = generation.data.find((d) => d.data.category.name === 'Expression')?.data
+  const expression = generation.data.find(
+    (d) => d.data.category.name === 'Expression',
+  )?.data
   // @ts-ignore
   const equipments = generation.data
     .filter(
-      (d) => !['Character', 'Pose', 'Expression'].includes(d.data.category.name),
+      (d) =>
+        !['Character', 'Pose', 'Expression'].includes(d.data.category.name),
       // @ts-ignore
     )
     .map((d) => d.data)
@@ -75,7 +82,9 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
             ></div>
 
             <img
-              src={generation.image?.path ? `/files/${generation.image.path}` : ''}
+              src={
+                generation.image?.path ? `/files/${generation.image.path}` : ''
+              }
               alt="Generated Look"
               className="max-w-full max-h-full object-contain shadow-2xl transition-transform duration-500"
             />
@@ -161,7 +170,9 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-stone-400 uppercase">Base Character</p>
+                      <p className="text-xs text-stone-400 uppercase">
+                        Base Character
+                      </p>
                       <p className="text-sm font-medium text-stone-800 truncate">
                         {character?.name || 'Unknown'}
                       </p>
@@ -182,7 +193,9 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs text-stone-400 uppercase">Pose</p>
-                        <p className="text-sm font-medium text-stone-800 truncate">{pose.name}</p>
+                        <p className="text-sm font-medium text-stone-800 truncate">
+                          {pose.name}
+                        </p>
                       </div>
                     </div>
                   )}
@@ -200,7 +213,9 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs text-stone-400 uppercase">Expression</p>
+                        <p className="text-xs text-stone-400 uppercase">
+                          Expression
+                        </p>
                         <p className="text-sm font-medium text-stone-800 truncate">
                           {expression.name}
                         </p>
@@ -225,13 +240,19 @@ export const LookDetailsDialog: React.FC<LookDetailsDialogProps> = ({
                       >
                         <div className="w-10 h-10 rounded bg-stone-50 overflow-hidden border border-stone-100 shrink-0 flex items-center justify-center">
                           <img
-                            src={item.image?.path ? `/files/${item.image.path}` : ''}
+                            src={
+                              item.image?.path
+                                ? `/files/${item.image.path}`
+                                : ''
+                            }
                             className="max-w-full max-h-full object-contain mix-blend-multiply"
                             alt={item.name}
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium text-stone-800 truncate">{item.name}</p>
+                          <p className="text-sm font-medium text-stone-800 truncate">
+                            {item.name}
+                          </p>
                           <p className="text-[10px] text-stone-400 uppercase truncate">
                             {item.option}
                           </p>

@@ -84,14 +84,19 @@ describe('BackupService', () => {
       create: () => new PassThrough(),
       extract: () => {
         const stream = new PassThrough()
-        setTimeout(() => stream.emit('error', new Error('Extraction failed')), 10)
+        setTimeout(
+          () => stream.emit('error', new Error('Extraction failed')),
+          10,
+        )
         return stream
       },
     }))
 
     // Re-import service to pick up new mock
     // @ts-ignore
-    const { backupService: failService } = await import(`./backup?v=${Date.now() + 1}`)
+    const { backupService: failService } = await import(
+      `./backup?v=${Date.now() + 1}`
+    )
 
     const dummyStream = new PassThrough()
     dummyStream.end()

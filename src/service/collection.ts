@@ -2,7 +2,11 @@ import { prisma } from '../db'
 import { Prisma } from '../generated/prisma/client'
 
 export class CollectionService {
-  async listCollections(options: { page?: number; limit?: number; categoryId?: string }) {
+  async listCollections(options: {
+    page?: number
+    limit?: number
+    categoryId?: string
+  }) {
     const { page = 1, limit = 20, categoryId } = options
     const skip = (page - 1) * limit
 
@@ -100,12 +104,18 @@ export class CollectionService {
 
   async updateCollection(
     id: string,
-    data: { name?: string; description?: string; prompt?: string; dataIds?: string[] },
+    data: {
+      name?: string
+      description?: string
+      prompt?: string
+      dataIds?: string[]
+    },
   ) {
     const updateData: Prisma.CollectionUpdateInput = {}
 
     if (data.name !== undefined) updateData.name = data.name
-    if (data.description !== undefined) updateData.description = data.description
+    if (data.description !== undefined)
+      updateData.description = data.description
     if (data.prompt !== undefined) updateData.prompt = data.prompt
 
     if (data.dataIds) {

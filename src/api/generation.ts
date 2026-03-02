@@ -22,7 +22,10 @@ const route = app
   .get('/', zValidator('query', listSchema), async (c) => {
     const { projectId, page, limit } = c.req.valid('query')
     try {
-      const result = await generationService.listGenerations(projectId, { page, limit })
+      const result = await generationService.listGenerations(projectId, {
+        page,
+        limit,
+      })
       return c.json(result)
     } catch (e) {
       console.error('Failed to list generations', e)
@@ -32,11 +35,18 @@ const route = app
   .post('/', zValidator('json', createSchema), async (c) => {
     const { dataIds, projectId, userPrompt } = c.req.valid('json')
     try {
-      const result = await generationService.createGeneration(dataIds, projectId, userPrompt)
+      const result = await generationService.createGeneration(
+        dataIds,
+        projectId,
+        userPrompt,
+      )
       return c.json(result, 201)
     } catch (e) {
       console.error('Failed to create generation', e)
-      return c.json({ error: e instanceof Error ? e.message : 'Unknown error' }, 500)
+      return c.json(
+        { error: e instanceof Error ? e.message : 'Unknown error' },
+        500,
+      )
     }
   })
   .delete('/:id', async (c) => {

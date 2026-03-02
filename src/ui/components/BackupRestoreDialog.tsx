@@ -2,7 +2,13 @@ import { Archive, Download, RefreshCw, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from './ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from './ui/dialog'
 import { Separator } from './ui/separator'
 
 interface BackupRestoreDialogProps {
@@ -10,7 +16,10 @@ interface BackupRestoreDialogProps {
   onOpenChange: (open: boolean) => void
 }
 
-export function BackupRestoreDialog({ open, onOpenChange }: BackupRestoreDialogProps) {
+export function BackupRestoreDialog({
+  open,
+  onOpenChange,
+}: BackupRestoreDialogProps) {
   const [isRestoring, setIsRestoring] = useState(false)
 
   const handleDownloadBackup = () => {
@@ -22,7 +31,9 @@ export function BackupRestoreDialog({ open, onOpenChange }: BackupRestoreDialogP
     if (!file) return
 
     if (
-      !confirm('Warning: This will overwrite all existing data. Are you sure you want to proceed?')
+      !confirm(
+        'Warning: This will overwrite all existing data. Are you sure you want to proceed?',
+      )
     ) {
       event.target.value = '' // Reset input
       return
@@ -44,7 +55,9 @@ export function BackupRestoreDialog({ open, onOpenChange }: BackupRestoreDialogP
         throw new Error('Restore failed')
       }
 
-      toast.success('Restore successful! Please refresh the page.', { id: toastId })
+      toast.success('Restore successful! Please refresh the page.', {
+        id: toastId,
+      })
       onOpenChange(false)
       // Optionally reload the page to refresh data
       setTimeout(() => window.location.reload(), 1500)
@@ -62,7 +75,9 @@ export function BackupRestoreDialog({ open, onOpenChange }: BackupRestoreDialogP
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Backup & Restore</DialogTitle>
-          <DialogDescription>Manage your data backup and restoration.</DialogDescription>
+          <DialogDescription>
+            Manage your data backup and restoration.
+          </DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-6 py-4">
@@ -73,9 +88,14 @@ export function BackupRestoreDialog({ open, onOpenChange }: BackupRestoreDialogP
               <span>Backup</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Download a complete backup of your data, including the database and all files.
+              Download a complete backup of your data, including the database
+              and all files.
             </p>
-            <Button onClick={handleDownloadBackup} variant="outline" className="w-full">
+            <Button
+              onClick={handleDownloadBackup}
+              variant="outline"
+              className="w-full"
+            >
               <Download className="mr-2 h-4 w-4" />
               Download Backup (tar)
             </Button>
@@ -103,7 +123,11 @@ export function BackupRestoreDialog({ open, onOpenChange }: BackupRestoreDialogP
                 disabled={isRestoring}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
               />
-              <Button variant="destructive" className="w-full" disabled={isRestoring}>
+              <Button
+                variant="destructive"
+                className="w-full"
+                disabled={isRestoring}
+              >
                 {isRestoring ? (
                   <>Restoring...</>
                 ) : (

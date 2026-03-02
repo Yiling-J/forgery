@@ -39,8 +39,12 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
 
   // Extraction State
   // We maintain parallel arrays for the *selected* items
-  const [extractionCandidates, setExtractionCandidates] = useState<CandidateAsset[]>([])
-  const [extractionResults, setExtractionResults] = useState<(ExtractedAsset | null)[]>([])
+  const [extractionCandidates, setExtractionCandidates] = useState<
+    CandidateAsset[]
+  >([])
+  const [extractionResults, setExtractionResults] = useState<
+    (ExtractedAsset | null)[]
+  >([])
   const [extractionStatuses, setExtractionStatuses] = useState<ItemStatus[]>([])
 
   // Save as Collection state
@@ -210,12 +214,16 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
     if (selectedIndices.length === 0) return
 
     // Prepare extraction state
-    const selectedCandidates = candidates.filter((_, i) => selectedIndices.includes(i))
+    const selectedCandidates = candidates.filter((_, i) =>
+      selectedIndices.includes(i),
+    )
     setExtractionCandidates(selectedCandidates)
     setExtractionResults(new Array(selectedCandidates.length).fill(null))
 
     // Initialize statuses and trigger extraction
-    const initialStatuses = new Array(selectedCandidates.length).fill('pending') as ItemStatus[]
+    const initialStatuses = new Array(selectedCandidates.length).fill(
+      'pending',
+    ) as ItemStatus[]
     setExtractionStatuses(initialStatuses)
 
     setStage('extraction')
@@ -300,7 +308,9 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
   const handleClose = () => onOpenChange(false)
 
   const handleDone = async () => {
-    const successfulResults = extractionResults.filter((r): r is ExtractedAsset => r !== null)
+    const successfulResults = extractionResults.filter(
+      (r): r is ExtractedAsset => r !== null,
+    )
 
     if (saveAsCollection) {
       if (!collectionName.trim()) {
@@ -342,13 +352,17 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
         {/* Top Navigation / Branding Bar */}
         <div className="flex-none items-center justify-between px-6 py-4 bg-white border-b border-slate-200 shrink-0">
           <div className="flex items-center gap-2">
-            <h1 className="font-bold text-lg tracking-tight text-slate-800">Extractor</h1>
+            <h1 className="font-bold text-lg tracking-tight text-slate-800">
+              Extractor
+            </h1>
           </div>
         </div>
 
         {/* Content Area */}
         <div className="relative grow h-[70dvh] overflow-hidden">
-          {stage === 'upload' && <UploadStage onImageUpload={handleImageUpload} />}
+          {stage === 'upload' && (
+            <UploadStage onImageUpload={handleImageUpload} />
+          )}
 
           {stage === 'analyze' && preview && (
             <AnalyzeStage imageSrc={preview} isAnalyzing={isAnalyzing} />
@@ -394,7 +408,11 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
                 <Button variant="outline" onClick={handleClose}>
                   Cancel
                 </Button>
-                <Button disabled={isAnalyzing} onClick={startAnalysis} className="min-w-[160px]">
+                <Button
+                  disabled={isAnalyzing}
+                  onClick={startAnalysis}
+                  className="min-w-[160px]"
+                >
                   {isAnalyzing ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />

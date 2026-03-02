@@ -20,7 +20,14 @@ interface CategoryPageProps {
 }
 
 const getEquipmentColor = (name: string) => {
-  const colors = ['#ef4444', '#f97316', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7']
+  const colors = [
+    '#ef4444',
+    '#f97316',
+    '#f59e0b',
+    '#22c55e',
+    '#3b82f6',
+    '#a855f7',
+  ]
   const charCode = name.charCodeAt(0) || 0
   return colors[charCode % colors.length]
 }
@@ -52,7 +59,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
   const [collectionOpen, setCollectionOpen] = useState(false)
   const [selectedItem, setSelectedItem] = useState<DataItem | null>(null)
   const [itemDetailsOpen, setItemDetailsOpen] = useState(false)
-  const [selectedCollection, setSelectedCollection] = useState<CollectionItem | null>(null)
+  const [selectedCollection, setSelectedCollection] =
+    useState<CollectionItem | null>(null)
 
   // Derived states
   const categoryOptions = category ? category.options : []
@@ -82,11 +90,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
   }
 
   if (loadingCategory) {
-    return <div className="p-8 text-center text-slate-400">Loading category...</div>
+    return (
+      <div className="p-8 text-center text-slate-400">Loading category...</div>
+    )
   }
 
   if (!category) {
-    return <div className="p-8 text-center text-red-400">Category not found</div>
+    return (
+      <div className="p-8 text-center text-red-400">Category not found</div>
+    )
   }
 
   const showCollections = category.maxCount > 1
@@ -94,7 +106,11 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
   return (
     <div className="w-full h-full px-4 flex flex-col font-sans text-slate-900 relative">
       <PageHeader
-        title={viewMode === 'items' ? `${category.name}s` : `${category.name} Collections`}
+        title={
+          viewMode === 'items'
+            ? `${category.name}s`
+            : `${category.name} Collections`
+        }
         subtitle={
           <>
             System //{' '}
@@ -114,7 +130,9 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
                 <span
                   className={cn(
                     'cursor-pointer hover:text-cyan-500 transition-colors',
-                    viewMode === 'collections' ? '' : 'text-muted-foreground/80',
+                    viewMode === 'collections'
+                      ? ''
+                      : 'text-muted-foreground/80',
                   )}
                   onClick={() => setViewMode('collections')}
                 >
@@ -127,7 +145,11 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
         actions={
           viewMode === 'items' ? (
             <div className="flex gap-2">
-              <Button onClick={() => setUploadOpen(true)} variant="secondary" className="border">
+              <Button
+                onClick={() => setUploadOpen(true)}
+                variant="secondary"
+                className="border"
+              >
                 <Upload className="mr-2 h-4 w-4" /> Upload
               </Button>
               <Button onClick={() => setExtractorOpen(true)}>
@@ -213,7 +235,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
               ))}
             </div>
           )}
-          <div ref={dataRef} className="h-10 w-full flex items-center justify-center p-4">
+          <div
+            ref={dataRef}
+            className="h-10 w-full flex items-center justify-center p-4"
+          >
             {loadingData && (
               <div className="text-slate-400 font-mono tracking-widest animate-pulse">
                 LOADING...
@@ -309,7 +334,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ categoryName }) => {
               ))}
             </div>
           )}
-          <div ref={collectionRef} className="h-10 w-full flex items-center justify-center p-4">
+          <div
+            ref={collectionRef}
+            className="h-10 w-full flex items-center justify-center p-4"
+          >
             {loadingCollections && (
               <div className="text-slate-400 font-mono tracking-widest animate-pulse">
                 LOADING...

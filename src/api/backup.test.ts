@@ -22,7 +22,9 @@ describe('Backup API', () => {
     const res = await backup.request('/')
     expect(res.status).toBe(200)
     expect(res.headers.get('Content-Type')).toBe('application/x-tar')
-    expect(res.headers.get('Content-Disposition')).toBe('attachment; filename="backup.tar"')
+    expect(res.headers.get('Content-Disposition')).toBe(
+      'attachment; filename="backup.tar"',
+    )
 
     const blob = await res.blob()
     expect(await blob.text()).toBe('test')

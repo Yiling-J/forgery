@@ -80,13 +80,22 @@ export default function Characters() {
       )}
 
       {/* Loading Indicator with Ref attached */}
-      <div ref={dataRef} className="h-10 w-full flex items-center justify-center p-4">
+      <div
+        ref={dataRef}
+        className="h-10 w-full flex items-center justify-center p-4"
+      >
         {loading && (
-          <div className="text-slate-400 font-mono tracking-widest animate-pulse">LOADING...</div>
+          <div className="text-slate-400 font-mono tracking-widest animate-pulse">
+            LOADING...
+          </div>
         )}
       </div>
 
-      <CreateCharacterDialog open={createOpen} onOpenChange={setCreateOpen} onSuccess={resetData} />
+      <CreateCharacterDialog
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        onSuccess={resetData}
+      />
       <DeleteConfirmDialog
         open={!!deleteId}
         onOpenChange={(open) => !open && setDeleteId(null)}
@@ -95,7 +104,9 @@ export default function Characters() {
         onConfirm={async () => {
           if (!deleteId) return
           try {
-            const res = await client.data[':id'].$delete({ param: { id: deleteId } })
+            const res = await client.data[':id'].$delete({
+              param: { id: deleteId },
+            })
             if (res.ok) {
               toast.success('Character deleted')
               resetData()

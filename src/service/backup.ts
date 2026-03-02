@@ -71,7 +71,10 @@ export class BackupService {
           renameSync(backupDir, 'data')
         }
       } catch (restoreError) {
-        console.error('Critical: Failed to restore backup after error:', restoreError)
+        console.error(
+          'Critical: Failed to restore backup after error:',
+          restoreError,
+        )
       }
 
       // Reconnect prisma even if restore failed

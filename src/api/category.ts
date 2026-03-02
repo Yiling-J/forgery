@@ -54,33 +54,37 @@ const createSchema = z.object({
   projectId: z.string(),
 })
 
-const createRoute = listRoute.post('/', zValidator('json', createSchema), async (c) => {
-  const { imagePrompt, options, projectId, ...rest } = c.req.valid('json')
+const createRoute = listRoute.post(
+  '/',
+  zValidator('json', createSchema),
+  async (c) => {
+    const { imagePrompt, options, projectId, ...rest } = c.req.valid('json')
 
-  const data = {
-    ...rest,
-    project: { connect: { id: projectId } },
-    imagePrompt: JSON.stringify(imagePrompt),
-    options: JSON.stringify(options),
-  }
+    const data = {
+      ...rest,
+      project: { connect: { id: projectId } },
+      imagePrompt: JSON.stringify(imagePrompt),
+      options: JSON.stringify(options),
+    }
 
-  try {
-    const result = await categoryService.createCategory(data)
+    try {
+      const result = await categoryService.createCategory(data)
 
-    // Return parsed object
-    return c.json(
-      {
-        ...result,
-        imagePrompt: imagePrompt,
-        options: options,
-      },
-      201,
-    )
-  } catch (e) {
-    console.error('Failed to create category', e)
-    return c.json({ error: 'Failed to create category' }, 500)
-  }
-})
+      // Return parsed object
+      return c.json(
+        {
+          ...result,
+          imagePrompt: imagePrompt,
+          options: options,
+        },
+        201,
+      )
+    } catch (e) {
+      console.error('Failed to create category', e)
+      return c.json({ error: 'Failed to create category' }, 500)
+    }
+  },
+)
 
 // Update
 const updateSchema = z.object({
@@ -93,42 +97,46 @@ const updateSchema = z.object({
   withImage: z.boolean().optional(),
 })
 
-const updateRoute = createRoute.patch('/:id', zValidator('json', updateSchema), async (c) => {
-  const { id } = c.req.param()
-  const { imagePrompt, options, ...rest } = c.req.valid('json')
+const updateRoute = createRoute.patch(
+  '/:id',
+  zValidator('json', updateSchema),
+  async (c) => {
+    const { id } = c.req.param()
+    const { imagePrompt, options, ...rest } = c.req.valid('json')
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const data: any = { ...rest }
-  if (imagePrompt) data.imagePrompt = JSON.stringify(imagePrompt)
-  if (options) data.options = JSON.stringify(options)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const data: any = { ...rest }
+    if (imagePrompt) data.imagePrompt = JSON.stringify(imagePrompt)
+    if (options) data.options = JSON.stringify(options)
 
-  try {
-    const result = await categoryService.updateCategory(id, data)
-
-    // Parse back for response
-    let resImagePrompt = { text: '', imageIds: [] }
-    let resOptions = []
     try {
-      resImagePrompt = JSON.parse(result.imagePrompt)
-    } catch {
-      /* ignore */
-    }
-    try {
-      resOptions = JSON.parse(result.options)
-    } catch {
-      /* ignore */
-    }
+      const result = await categoryService.updateCategory(id, data)
 
-    return c.json({
-      ...result,
-      imagePrompt: resImagePrompt,
-      options: resOptions,
-    })
-  } catch (e) {
-    console.error('Failed to update category', e)
-    return c.json({ error: 'Failed to update category' }, 500)
-  }
-})
+      // Parse back for response
+      let resImagePrompt = { text: '', imageIds: [] }
+      let resOptions = []
+      try {
+        resImagePrompt = JSON.parse(result.imagePrompt)
+      } catch {
+        /* ignore */
+      }
+      try {
+        resOptions = JSON.parse(result.options)
+      } catch {
+        /* ignore */
+      }
+
+      return c.json({
+        ...result,
+        imagePrompt: resImagePrompt,
+        options: resOptions,
+      })
+    } catch (e) {
+      console.error('Failed to update category', e)
+      return c.json({ error: 'Failed to update category' }, 500)
+    }
+  },
+)
 
 // Delete
 const deleteRoute = updateRoute.delete('/:id', async (c) => {
@@ -155,7 +163,11 @@ const routeWithData = deleteRoute.get(
   async (c) => {
     const { id } = c.req.param()
     const { page, limit, option } = c.req.valid('query')
-    const result = await categoryService.listDataByCategory(id, { page, limit, option })
+    const result = await categoryService.listDataByCategory(id, {
+      page,
+      limit,
+      option,
+    })
     return c.json(result)
   },
 )
@@ -172,7 +184,11 @@ const routeWithCollections = routeWithData.get(
   async (c) => {
     const { id } = c.req.param()
     const { page, limit } = c.req.valid('query')
-    const result = await collectionService.listCollections({ page, limit, categoryId: id })
+    const result = await collectionService.listCollections({
+      page,
+      limit,
+      categoryId: id,
+    })
     return c.json(result)
   },
 )

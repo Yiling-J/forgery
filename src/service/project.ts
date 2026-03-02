@@ -15,8 +15,12 @@ export const projectService = {
     })
 
     // Fetch corresponding assets for cover images
-    const assetIds = projects.map((p) => p.coverImageId).filter(Boolean) as string[]
-    const assets = await prisma.asset.findMany({ where: { id: { in: assetIds } } })
+    const assetIds = projects
+      .map((p) => p.coverImageId)
+      .filter(Boolean) as string[]
+    const assets = await prisma.asset.findMany({
+      where: { id: { in: assetIds } },
+    })
     const assetMap = new Map(assets.map((a) => [a.id, a]))
 
     return projects.map((p) => ({
@@ -37,7 +41,10 @@ export const projectService = {
     })
   },
 
-  async updateProject(id: string, data: { name?: string; coverImageId?: string | null }) {
+  async updateProject(
+    id: string,
+    data: { name?: string; coverImageId?: string | null },
+  ) {
     return prisma.project.update({
       where: { id },
       data,

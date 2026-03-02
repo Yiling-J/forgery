@@ -5,7 +5,11 @@ import { aiService, type AIPart } from './ai'
 import { assetService } from './asset'
 
 export class GenerationService {
-  async createGeneration(dataIds: string[], projectId: string, userPrompt?: string) {
+  async createGeneration(
+    dataIds: string[],
+    projectId: string,
+    userPrompt?: string,
+  ) {
     // 1. Fetch all data items with their images and categories
     const dataItems = await prisma.data.findMany({
       where: { id: { in: dataIds } },
@@ -48,8 +52,10 @@ export class GenerationService {
     parts.push({ text: 'Base Character Reference' })
 
     // Process Modifiers
-    let poseInstruction = '6. Maintain the exact pose and angle of the Base Character.'
-    let expressionInstruction = '7. Maintain the facial expression of the Base Character.'
+    let poseInstruction =
+      '6. Maintain the exact pose and angle of the Base Character.'
+    let expressionInstruction =
+      '7. Maintain the facial expression of the Base Character.'
 
     for (const item of modifiers) {
       if (!item.image) continue
@@ -165,7 +171,10 @@ category: ${item.option || item.category.name}
     return generation
   }
 
-  async listGenerations(projectId: string, pagination: { page: number; limit: number }) {
+  async listGenerations(
+    projectId: string,
+    pagination: { page: number; limit: number },
+  ) {
     const { page, limit } = pagination
     const skip = (page - 1) * limit
     const where: Prisma.GenerationWhereInput = { projectId }

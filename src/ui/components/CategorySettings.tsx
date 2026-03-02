@@ -1,5 +1,11 @@
 import { client } from '@/ui/client'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/ui/components/ui/card'
 import { useToast } from '@/ui/hooks/use-toast'
 import { InferResponseType } from 'hono/client'
 import { Loader2, Plus, Image as ImageIcon, Box } from 'lucide-react'
@@ -18,12 +24,16 @@ export function CategorySettings() {
   const fetchCategories = async () => {
     setLoading(true)
     try {
-      const res = await client.categories.$get({ query: { projectId: 'default' } })
+      const res = await client.categories.$get({
+        query: { projectId: 'default' },
+      })
       if (res.ok) {
         const data = await res.json()
         setCategories(data)
       } else {
-        throw new Error(`Failed to fetch categories: ${res.status} ${res.statusText}`)
+        throw new Error(
+          `Failed to fetch categories: ${res.status} ${res.statusText}`,
+        )
       }
     } catch (error) {
       console.error('Failed to fetch categories', error)
@@ -57,7 +67,9 @@ export function CategorySettings() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <p className="text-sm text-slate-500">Manage data schemas and asset types.</p>
+          <p className="text-sm text-slate-500">
+            Manage data schemas and asset types.
+          </p>
         </div>
       </div>
 
@@ -69,7 +81,10 @@ export function CategorySettings() {
           >
             <CardHeader className="pb-3">
               <div className="flex justify-between items-start gap-2">
-                <CardTitle className="text-xl font-bold truncate" title={category.name}>
+                <CardTitle
+                  className="text-xl font-bold truncate"
+                  title={category.name}
+                >
                   {category.name}
                 </CardTitle>
                 <div className="flex flex-col items-end gap-1">
@@ -87,19 +102,33 @@ export function CategorySettings() {
                 <div className="flex items-center gap-1.5" title="With Image">
                   <ImageIcon
                     size={16}
-                    className={category.withImage ? 'text-cyan-600' : 'text-slate-300'}
+                    className={
+                      category.withImage ? 'text-cyan-600' : 'text-slate-300'
+                    }
                   />
-                  <span className={category.withImage ? 'text-slate-700' : 'text-slate-400'}>
+                  <span
+                    className={
+                      category.withImage ? 'text-slate-700' : 'text-slate-400'
+                    }
+                  >
                     {category.withImage ? 'Enabled' : 'Disabled'}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5" title="Options">
                   <Box
                     size={16}
-                    className={category.options.length > 0 ? 'text-blue-600' : 'text-slate-300'}
+                    className={
+                      category.options.length > 0
+                        ? 'text-blue-600'
+                        : 'text-slate-300'
+                    }
                   />
                   <span
-                    className={category.options.length > 0 ? 'text-slate-700' : 'text-slate-400'}
+                    className={
+                      category.options.length > 0
+                        ? 'text-slate-700'
+                        : 'text-slate-400'
+                    }
                   >
                     {category.options.length} options
                   </span>
@@ -117,8 +146,12 @@ export function CategorySettings() {
           <div className="p-3 rounded-full bg-slate-100 group-hover:bg-white group-hover:scale-110 transition-all duration-300 mb-3 border border-slate-200">
             <Plus className="h-6 w-6 text-slate-600" />
           </div>
-          <span className="font-semibold text-slate-900">Create New Category</span>
-          <span className="text-sm text-slate-500 mt-1">Add a new data schema</span>
+          <span className="font-semibold text-slate-900">
+            Create New Category
+          </span>
+          <span className="text-sm text-slate-500 mt-1">
+            Add a new data schema
+          </span>
         </button>
       </div>
 

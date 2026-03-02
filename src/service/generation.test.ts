@@ -21,7 +21,9 @@ mock.module('../db', () => ({
 }))
 
 const mockAiService = {
-  generateImage: mock().mockResolvedValue('data:image/png;base64,mockedbase64data'),
+  generateImage: mock().mockResolvedValue(
+    'data:image/png;base64,mockedbase64data',
+  ),
 }
 
 const mockAssetService = {
@@ -126,7 +128,9 @@ describe('GenerationService', () => {
     expect(mockAiService.generateImage).toHaveBeenCalledWith(
       expect.arrayContaining([
         expect.objectContaining({
-          text: expect.stringContaining("Use the 'Target Pose Reference' image"),
+          text: expect.stringContaining(
+            "Use the 'Target Pose Reference' image",
+          ),
         }),
       ]),
       undefined,

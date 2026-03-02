@@ -4,7 +4,13 @@ import { toast } from 'sonner'
 import { client } from '../client'
 import { Category } from '../hooks/use-category'
 import { Button } from './ui/button'
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from './ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from './ui/dialog'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { Textarea } from './ui/textarea'
@@ -178,11 +184,17 @@ export const UploadItemDialog: React.FC<UploadItemDialogProps> = ({
               onClick={() => fileInputRef.current?.click()}
             >
               {preview ? (
-                <img src={preview} alt="Preview" className="w-full h-full object-contain" />
+                <img
+                  src={preview}
+                  alt="Preview"
+                  className="w-full h-full object-contain"
+                />
               ) : (
                 <>
                   <Upload className="w-8 h-8 text-slate-400 mb-2" />
-                  <p className="text-sm text-slate-500 font-medium">Click to upload</p>
+                  <p className="text-sm text-slate-500 font-medium">
+                    Click to upload
+                  </p>
                 </>
               )}
               <input
@@ -197,7 +209,11 @@ export const UploadItemDialog: React.FC<UploadItemDialogProps> = ({
 
           <div className="space-y-2">
             <Label>Name</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Item Name" />
+            <Input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Item Name"
+            />
           </div>
 
           {category.options.length > 0 && (

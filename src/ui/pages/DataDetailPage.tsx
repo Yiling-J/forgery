@@ -46,7 +46,10 @@ export default function DataDetailPage() {
     try {
       const [itemRes, genRes] = await Promise.all([
         client.data[':id'].$get({ param: { id: itemId } }),
-        client.data[':id'].generations.$get({ param: { id: itemId }, query: { limit: '100' } }),
+        client.data[':id'].generations.$get({
+          param: { id: itemId },
+          query: { limit: '100' },
+        }),
       ])
 
       if (itemRes.ok) {
@@ -68,7 +71,9 @@ export default function DataDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen bg-stone-50">
-        <div className="animate-pulse text-stone-400 font-medium">Loading Details...</div>
+        <div className="animate-pulse text-stone-400 font-medium">
+          Loading Details...
+        </div>
       </div>
     )
   }
@@ -123,7 +128,9 @@ export default function DataDetailPage() {
             />
             <div className="absolute bottom-4 left-4 right-4 bg-white/80 backdrop-blur-md p-4 rounded-xl border border-white/50 shadow-sm">
               {/* @ts-ignore */}
-              <h3 className="font-bold text-stone-800 text-lg">{dataItem.name}</h3>
+              <h3 className="font-bold text-stone-800 text-lg">
+                {dataItem.name}
+              </h3>
               <p className="text-xs text-stone-500 mt-1 line-clamp-2">
                 {/* @ts-ignore */}
                 {dataItem.description || 'No description provided.'}
@@ -139,7 +146,9 @@ export default function DataDetailPage() {
               <span className="w-2 h-2 rounded-full bg-green-500"></span>
               Generated Looks (Involved)
             </h3>
-            <span className="text-xs font-mono text-stone-400">{generations.length} LOOKS</span>
+            <span className="text-xs font-mono text-stone-400">
+              {generations.length} LOOKS
+            </span>
           </div>
 
           {generations.length === 0 ? (
@@ -148,7 +157,9 @@ export default function DataDetailPage() {
                 <Plus className="w-8 h-8 text-stone-300" />
               </div>
               <div className="text-center">
-                <p className="font-medium text-stone-600">No looks generated yet.</p>
+                <p className="font-medium text-stone-600">
+                  No looks generated yet.
+                </p>
               </div>
             </div>
           ) : (
@@ -182,7 +193,8 @@ export default function DataDetailPage() {
                               if (gen.image?.path) {
                                 const link = document.createElement('a')
                                 link.href = `/files/${gen.image.path}`
-                                link.download = gen.image.path.split('/').pop() || 'download'
+                                link.download =
+                                  gen.image.path.split('/').pop() || 'download'
                                 document.body.appendChild(link)
                                 link.click()
                                 document.body.removeChild(link)
@@ -238,11 +250,15 @@ export default function DataDetailPage() {
         onConfirm={async () => {
           if (!deleteLookId) return
           try {
-            const res = await client.generations[':id'].$delete({ param: { id: deleteLookId } })
+            const res = await client.generations[':id'].$delete({
+              param: { id: deleteLookId },
+            })
             if (res.ok) {
               toast.success('Look deleted')
               // @ts-ignore
-              setGenerations((prev) => prev.filter((g) => g.id !== deleteLookId))
+              setGenerations((prev) =>
+                prev.filter((g) => g.id !== deleteLookId),
+              )
             } else {
               toast.error('Failed to delete look')
             }

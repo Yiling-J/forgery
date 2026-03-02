@@ -97,7 +97,9 @@ export class FileService {
   /**
    * Optimizes an image buffer by converting it to WebP using sharp.
    */
-  private async optimizeImage(buffer: ArrayBuffer | Buffer): Promise<{ buffer: Buffer }> {
+  private async optimizeImage(
+    buffer: ArrayBuffer | Buffer,
+  ): Promise<{ buffer: Buffer }> {
     const optimizedBuffer = await sharp(buffer)
       .resize({
         width: 2048,
@@ -114,7 +116,9 @@ export class FileService {
   /**
    * Saves a base64 string as an image file.
    */
-  async saveBase64Image(base64: string): Promise<{ path: string; filename: string }> {
+  async saveBase64Image(
+    base64: string,
+  ): Promise<{ path: string; filename: string }> {
     // Strip prefix if present
     const data = base64.replace(/^data:image\/\w+;base64,/, '')
     const buffer = Buffer.from(data, 'base64')

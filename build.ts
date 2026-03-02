@@ -63,7 +63,10 @@ function parseArgs(): Partial<Bun.BuildConfig> {
       continue
     }
 
-    if (!arg.includes('=') && (i === args.length - 1 || args[i + 1]?.startsWith('--'))) {
+    if (
+      !arg.includes('=') &&
+      (i === args.length - 1 || args[i + 1]?.startsWith('--'))
+    ) {
       const key = toCamelCase(arg.slice(2))
       config[key] = true
       continue
@@ -92,10 +95,15 @@ function parseArgs(): Partial<Bun.BuildConfig> {
       const parentKey = parts[0]!
       const childKey = parts[1]!
       const existing = config[parentKey]
-      if (typeof existing !== 'object' || existing === null || Array.isArray(existing)) {
+      if (
+        typeof existing !== 'object' ||
+        existing === null ||
+        Array.isArray(existing)
+      ) {
         config[parentKey] = {}
       }
-      ;(config[parentKey] as Record<string, unknown>)[childKey] = parseValue(value)
+      ;(config[parentKey] as Record<string, unknown>)[childKey] =
+        parseValue(value)
     } else {
       config[key] = parseValue(value)
     }

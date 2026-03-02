@@ -101,8 +101,11 @@ export async function run() {
   }
 
   const getCategory = async (name: string) => {
-    const cat = await prisma.category.findFirst({ where: { name, projectId: project.id } })
-    if (!cat) throw new Error(`Category ${name} not found in project ${project.id}`)
+    const cat = await prisma.category.findFirst({
+      where: { name, projectId: project.id },
+    })
+    if (!cat)
+      throw new Error(`Category ${name} not found in project ${project.id}`)
     return cat
   }
 
@@ -222,7 +225,9 @@ export async function run() {
   if (await lookFile.exists()) {
     const data: GenerationData[] = await lookFile.json()
     for (const item of data) {
-      const existing = await prisma.generation.findUnique({ where: { id: item.id } })
+      const existing = await prisma.generation.findUnique({
+        where: { id: item.id },
+      })
       if (!existing) {
         // We removed character table so we shouldn't check that anymore.
         // We will just create the generation if we can link the correct data.
@@ -252,7 +257,9 @@ export async function run() {
             imageId: asset.id,
             projectId: project.id,
             data: {
-              create: validConnections.map((d) => ({ data: { connect: { id: d.id } } })),
+              create: validConnections.map((d) => ({
+                data: { connect: { id: d.id } },
+              })),
             },
           },
         })

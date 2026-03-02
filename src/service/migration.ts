@@ -31,13 +31,17 @@ export class MigrationService {
       if (!executed) {
         console.log(`Running migration: ${migrationName}`)
         try {
-          const migrationModule: Migration = await import(join(this.migrationsDir, file))
+          const migrationModule: Migration = await import(
+            join(this.migrationsDir, file)
+          )
           if (typeof migrationModule.run === 'function') {
             await migrationModule.run()
             await settingService.set(settingKey, 'true')
             console.log(`✅ Migration completed: ${migrationName}`)
           } else {
-            console.warn(`⚠️ Migration ${migrationName} has no run function, skipping.`)
+            console.warn(
+              `⚠️ Migration ${migrationName} has no run function, skipping.`,
+            )
           }
         } catch (error) {
           console.error(`❌ Migration failed: ${migrationName}`, error)

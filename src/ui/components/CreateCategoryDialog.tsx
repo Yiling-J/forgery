@@ -29,7 +29,11 @@ interface CreateCategoryDialogProps {
   onCreated: () => void
 }
 
-export function CreateCategoryDialog({ open, onOpenChange, onCreated }: CreateCategoryDialogProps) {
+export function CreateCategoryDialog({
+  open,
+  onOpenChange,
+  onCreated,
+}: CreateCategoryDialogProps) {
   const { toast } = useToast()
   const [loading, setLoading] = useState(false)
   const [name, setName] = useState('')
@@ -154,7 +158,9 @@ export function CreateCategoryDialog({ open, onOpenChange, onCreated }: CreateCa
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Create New Category</DialogTitle>
-          <DialogDescription>Add a new category to organize your assets.</DialogDescription>
+          <DialogDescription>
+            Add a new category to organize your assets.
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
@@ -238,7 +244,10 @@ export function CreateCategoryDialog({ open, onOpenChange, onCreated }: CreateCa
               {referenceImages.length > 0 && (
                 <div className="flex gap-2 overflow-x-auto pb-2">
                   {referenceImages.map((img) => (
-                    <div key={img.id} className="relative w-16 h-16 shrink-0 group">
+                    <div
+                      key={img.id}
+                      className="relative w-16 h-16 shrink-0 group"
+                    >
                       <img
                         src={`/files/${img.path}`}
                         alt={img.name}
@@ -270,7 +279,9 @@ export function CreateCategoryDialog({ open, onOpenChange, onCreated }: CreateCa
                   ) : (
                     <>
                       <Plus className="h-5 w-5 text-slate-400" />
-                      <span className="text-[10px] text-slate-500">Add Image</span>
+                      <span className="text-[10px] text-slate-500">
+                        Add Image
+                      </span>
                     </>
                   )}
                 </Button>

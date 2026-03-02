@@ -17,7 +17,13 @@ import {
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { ScrollArea } from '../ui/scroll-area'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select'
 import { Textarea } from '../ui/textarea'
 
 export type ItemStatus = 'pending' | 'processing' | 'done' | 'error'
@@ -103,7 +109,8 @@ export const ExtractionStage: React.FC<ExtractionStageProps> = ({
                   <div
                     className="absolute inset-0 opacity-10 pointer-events-none"
                     style={{
-                      backgroundImage: 'radial-gradient(#000 1px, transparent 1px)',
+                      backgroundImage:
+                        'radial-gradient(#000 1px, transparent 1px)',
                       backgroundSize: '10px 10px',
                     }}
                   />
@@ -180,7 +187,9 @@ export const ExtractionStage: React.FC<ExtractionStageProps> = ({
                     </div>
                   )}
                   {isPending && (
-                    <div className="text-xs text-slate-400 text-center py-1">Waiting...</div>
+                    <div className="text-xs text-slate-400 text-center py-1">
+                      Waiting...
+                    </div>
                   )}
                 </div>
               </div>
@@ -225,7 +234,9 @@ export const ExtractionStage: React.FC<ExtractionStageProps> = ({
             disabled={!isAllDone}
             className={cn(
               'min-w-[120px]',
-              isAllDone ? 'bg-green-600 hover:bg-green-700' : 'bg-slate-400 cursor-not-allowed',
+              isAllDone
+                ? 'bg-green-600 hover:bg-green-700'
+                : 'bg-slate-400 cursor-not-allowed',
             )}
           >
             {isAllDone ? (

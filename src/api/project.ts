@@ -37,11 +37,19 @@ const suggestProjectSchemaTool: ToolDefinition = {
     projectName: z.string().describe('A catchy, concise name for the project.'),
     categories: z.array(
       z.object({
-        name: z.string().describe('Name of the category, e.g., Characters, Equipment, Poses.'),
-        description: z.string().describe('Short description of what this category stores.'),
+        name: z
+          .string()
+          .describe(
+            'Name of the category, e.g., Characters, Equipment, Poses.',
+          ),
+        description: z
+          .string()
+          .describe('Short description of what this category stores.'),
         options: z
           .array(z.string())
-          .describe('List of custom fields to extract, e.g., ["color", "style", "material"].'),
+          .describe(
+            'List of custom fields to extract, e.g., ["color", "style", "material"].',
+          ),
       }),
     ),
   }),
@@ -84,7 +92,10 @@ Be conversational, concise, and helpful.`,
                 const file = new File([buffer], asset.name, { type: mimeType })
                 images.push(file)
               } catch (e) {
-                console.error(`Failed to read asset file for chat: data/files/${asset.path}`, e)
+                console.error(
+                  `Failed to read asset file for chat: data/files/${asset.path}`,
+                  e,
+                )
               }
             }
           }

@@ -83,7 +83,9 @@ export const UploadStage: React.FC<UploadStageProps> = ({ onImageUpload }) => {
             <Upload
               className={cn(
                 'w-8 h-8 transition-colors duration-300',
-                isDragging ? 'text-cyan-600' : 'text-slate-400 group-hover:text-cyan-500',
+                isDragging
+                  ? 'text-cyan-600'
+                  : 'text-slate-400 group-hover:text-cyan-500',
               )}
             />
           </div>
@@ -117,7 +119,9 @@ export const UploadStage: React.FC<UploadStageProps> = ({ onImageUpload }) => {
           onChange={handleFileChange}
         />
       </div>
-      <p className="mt-8 text-slate-400 text-sm font-medium">Supports JPG, PNG, WEBP up to 10MB</p>
+      <p className="mt-8 text-slate-400 text-sm font-medium">
+        Supports JPG, PNG, WEBP up to 10MB
+      </p>
     </div>
   )
 }

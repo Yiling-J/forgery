@@ -73,7 +73,10 @@ export function ExtractionFlowDesigner({
               : { openai: openaiImageModels, google: googleImageModels }
 
           return (
-            <div key={step.id} className="group relative flex gap-6 items-start">
+            <div
+              key={step.id}
+              className="group relative flex gap-6 items-start"
+            >
               {/* Icon Bubble */}
               <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center shrink-0 z-10 transition-transform group-hover:scale-110 group-hover:border-cyan-400">
                 {step.icon}
@@ -84,10 +87,14 @@ export function ExtractionFlowDesigner({
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <h4 className="font-bold text-slate-800 flex items-center gap-2">
-                      <span className="text-slate-400 font-mono text-xs">0{index + 1} //</span>
+                      <span className="text-slate-400 font-mono text-xs">
+                        0{index + 1} //
+                      </span>
                       {step.title}
                     </h4>
-                    <p className="text-sm text-slate-500 mt-1">{step.description}</p>
+                    <p className="text-sm text-slate-500 mt-1">
+                      {step.description}
+                    </p>
                   </div>
 
                   <div className="w-full md:w-64">
@@ -102,28 +109,39 @@ export function ExtractionFlowDesigner({
                   </div>
                 </div>
 
-                {step.id === 'extract' && categories && categories.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-slate-100">
-                    <div className="space-y-3 pl-2">
-                      {categories.map((cat) => (
-                        <div
-                          key={cat.id}
-                          className="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4"
-                        >
-                          <span className="text-sm text-slate-600 font-medium">{cat.name}</span>
-                          <div className="w-full md:w-64">
-                            <ModelSelect
-                              value={settings[`step_extract_cat_${cat.id}_model`]}
-                              openaiModels={openaiImageModels}
-                              googleModels={googleImageModels}
-                              onSelect={(val) => onSelect(`step_extract_cat_${cat.id}_model`, val)}
-                            />
+                {step.id === 'extract' &&
+                  categories &&
+                  categories.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-slate-100">
+                      <div className="space-y-3 pl-2">
+                        {categories.map((cat) => (
+                          <div
+                            key={cat.id}
+                            className="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4"
+                          >
+                            <span className="text-sm text-slate-600 font-medium">
+                              {cat.name}
+                            </span>
+                            <div className="w-full md:w-64">
+                              <ModelSelect
+                                value={
+                                  settings[`step_extract_cat_${cat.id}_model`]
+                                }
+                                openaiModels={openaiImageModels}
+                                googleModels={googleImageModels}
+                                onSelect={(val) =>
+                                  onSelect(
+                                    `step_extract_cat_${cat.id}_model`,
+                                    val,
+                                  )
+                                }
+                              />
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
               </div>
 
               {/* Arrow Connection (except last) */}

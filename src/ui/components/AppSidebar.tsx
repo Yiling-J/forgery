@@ -1,4 +1,12 @@
-import { Crown, Frame, Home, Layers, Settings, Shirt, Smile } from 'lucide-react'
+import {
+  Crown,
+  Frame,
+  Home,
+  Layers,
+  Settings,
+  Shirt,
+  Smile,
+} from 'lucide-react'
 import logo from 'public/logo.webp'
 import { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
@@ -71,7 +79,10 @@ export function AppSidebar() {
                     isActive={location.pathname === '/'}
                     className="flex h-auto flex-col items-center gap-1 py-3"
                   >
-                    <Link to="/" className="flex flex-col items-center justify-center">
+                    <Link
+                      to="/"
+                      className="flex flex-col items-center justify-center"
+                    >
                       <Home className="!h-6 !w-6 mb-1" />
                       <span className="text-xs font-medium">Home</span>
                     </Link>
@@ -85,9 +96,14 @@ export function AppSidebar() {
                       isActive={location.pathname.startsWith(item.url)}
                       className="flex h-auto flex-col items-center gap-1 py-3"
                     >
-                      <Link to={item.url} className="flex flex-col items-center justify-center">
+                      <Link
+                        to={item.url}
+                        className="flex flex-col items-center justify-center"
+                      >
                         <item.icon className="!h-6 !w-6 mb-1" />
-                        <span className="text-xs font-medium">{item.title}</span>
+                        <span className="text-xs font-medium">
+                          {item.title}
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -100,7 +116,10 @@ export function AppSidebar() {
                       isActive={location.pathname === item.url}
                       className="flex h-auto flex-col items-center gap-1 py-3"
                     >
-                      <Link to={item.url} className="flex flex-col items-center justify-center">
+                      <Link
+                        to={item.url}
+                        className="flex flex-col items-center justify-center"
+                      >
                         <item.icon className="!h-6 !w-6 mb-1 text-muted-foreground" />
                         <span className="text-xs font-medium text-muted-foreground">
                           {item.title}

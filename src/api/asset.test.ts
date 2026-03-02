@@ -18,7 +18,10 @@ describe('Asset API', () => {
     mockAssetService.createAsset.mockResolvedValue({ id: '1', name: 'Test' })
 
     const formData = new FormData()
-    formData.append('file', new File(['test'], 'test.png', { type: 'image/png' }))
+    formData.append(
+      'file',
+      new File(['test'], 'test.png', { type: 'image/png' }),
+    )
     formData.append('name', 'Test Asset')
 
     const req = new Request('http://localhost/upload', {

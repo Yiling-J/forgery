@@ -52,7 +52,9 @@ export function PageHeader({
         </div>
         {actions && <div className="flex items-center gap-4">{actions}</div>}
       </div>
-      {children && <div className="animate-fade-in-down delay-100">{children}</div>}
+      {children && (
+        <div className="animate-fade-in-down delay-100">{children}</div>
+      )}
     </div>
   )
 }

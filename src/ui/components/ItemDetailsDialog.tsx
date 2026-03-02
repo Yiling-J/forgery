@@ -2,7 +2,13 @@ import React, { useState } from 'react'
 import { client } from '../client'
 import { DataItem } from '../hooks/use-category'
 import { Button } from './ui/button'
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from './ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from './ui/dialog'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { Textarea } from './ui/textarea'
@@ -120,11 +126,15 @@ export const ItemDetailsDialog: React.FC<ItemDetailsDialogProps> = ({
               <div className="pt-4 border-t border-stone-100">
                 <div className="grid grid-cols-2 gap-4 text-xs text-stone-500">
                   <div>
-                    <span className="font-bold block text-stone-700">Created</span>
+                    <span className="font-bold block text-stone-700">
+                      Created
+                    </span>
                     {new Date(item.createdAt).toLocaleDateString()}
                   </div>
                   <div>
-                    <span className="font-bold block text-stone-700">Updated</span>
+                    <span className="font-bold block text-stone-700">
+                      Updated
+                    </span>
                     {new Date(item.updatedAt).toLocaleDateString()}
                   </div>
                   <div>

@@ -35,10 +35,15 @@ describe('SettingService', () => {
   })
 
   it('should get a setting value', async () => {
-    mockPrisma.setting.findUnique.mockResolvedValue({ key: 'test_key', value: 'test_value' })
+    mockPrisma.setting.findUnique.mockResolvedValue({
+      key: 'test_key',
+      value: 'test_value',
+    })
     const value = await settingService.get('test_key')
     expect(value).toBe('test_value')
-    expect(mockPrisma.setting.findUnique).toHaveBeenCalledWith({ where: { key: 'test_key' } })
+    expect(mockPrisma.setting.findUnique).toHaveBeenCalledWith({
+      where: { key: 'test_key' },
+    })
   })
 
   it('should return null if setting not found', async () => {
@@ -48,7 +53,10 @@ describe('SettingService', () => {
   })
 
   it('should set a setting value', async () => {
-    mockPrisma.setting.upsert.mockResolvedValue({ key: 'test_key', value: 'new_value' })
+    mockPrisma.setting.upsert.mockResolvedValue({
+      key: 'test_key',
+      value: 'new_value',
+    })
     await settingService.set('test_key', 'new_value')
     expect(mockPrisma.setting.upsert).toHaveBeenCalledWith({
       where: { key: 'test_key' },
@@ -69,6 +77,8 @@ describe('SettingService', () => {
   it('should delete a setting', async () => {
     mockPrisma.setting.delete.mockResolvedValue({ key: 'test_key' })
     await settingService.delete('test_key')
-    expect(mockPrisma.setting.delete).toHaveBeenCalledWith({ where: { key: 'test_key' } })
+    expect(mockPrisma.setting.delete).toHaveBeenCalledWith({
+      where: { key: 'test_key' },
+    })
   })
 })

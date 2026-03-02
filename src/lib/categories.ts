@@ -34,4 +34,5 @@ export const EQUIPMENT_CATEGORIES = [
   },
 ] as const
 
-export type MainCategory = (typeof EQUIPMENT_CATEGORIES)[number]['main_category']
+export type MainCategory =
+  (typeof EQUIPMENT_CATEGORIES)[number]['main_category']

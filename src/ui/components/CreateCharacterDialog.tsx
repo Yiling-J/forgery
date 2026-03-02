@@ -3,7 +3,13 @@ import React, { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { client } from '../client'
 import { Button } from './ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from './ui/dialog'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { Textarea } from './ui/textarea'
@@ -58,7 +64,9 @@ export const CreateCharacterDialog: React.FC<CreateCharacterDialogProps> = ({
       const asset = await uploadRes.json()
 
       // Get character category
-      const categoriesRes = await client.categories.$get({ query: { projectId } })
+      const categoriesRes = await client.categories.$get({
+        query: { projectId },
+      })
       if (!categoriesRes.ok) throw new Error('Failed to fetch categories')
       const categories = await categoriesRes.json()
       const charCategory = categories.find((c) => c.name === 'Character')
@@ -104,7 +112,9 @@ export const CreateCharacterDialog: React.FC<CreateCharacterDialogProps> = ({
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Create Character</DialogTitle>
-          <DialogDescription>Add a new character to your collection.</DialogDescription>
+          <DialogDescription>
+            Add a new character to your collection.
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
@@ -132,7 +142,11 @@ export const CreateCharacterDialog: React.FC<CreateCharacterDialogProps> = ({
                 </label>
               ) : (
                 <div className="relative w-full h-32 bg-stone-100 rounded-lg overflow-hidden group">
-                  <img src={preview} alt="Preview" className="w-full h-full object-contain" />
+                  <img
+                    src={preview}
+                    alt="Preview"
+                    className="w-full h-full object-contain"
+                  />
                   <button
                     type="button"
                     onClick={() => {

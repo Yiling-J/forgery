@@ -16,12 +16,27 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<ProjectList />} />
-          <Route path="projects/:projectId/characters" element={<Characters />} />
-          <Route path="projects/:projectId/data/:id" element={<DataDetailPage />} />
-          <Route path="projects/:projectId/equipments" element={<Equipments />} />
+          <Route
+            path="projects/:projectId/characters"
+            element={<Characters />}
+          />
+          <Route
+            path="projects/:projectId/data/:id"
+            element={<DataDetailPage />}
+          />
+          <Route
+            path="projects/:projectId/equipments"
+            element={<Equipments />}
+          />
           <Route path="projects/:projectId/poses" element={<Poses />} />
-          <Route path="projects/:projectId/expressions" element={<Expressions />} />
-          <Route path="projects/:projectId/categories" element={<Categories />} />
+          <Route
+            path="projects/:projectId/expressions"
+            element={<Expressions />}
+          />
+          <Route
+            path="projects/:projectId/categories"
+            element={<Categories />}
+          />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>

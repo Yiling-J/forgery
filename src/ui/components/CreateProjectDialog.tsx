@@ -21,7 +21,11 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   onSuccess: () => void
-  initialData?: { id: string; name: string; coverImageId?: string | null } | null
+  initialData?: {
+    id: string
+    name: string
+    coverImageId?: string | null
+  } | null
 }
 
 interface ChatMessage {
@@ -34,7 +38,12 @@ interface ChatMessage {
   }
 }
 
-export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData }: Props) {
+export function CreateProjectDialog({
+  open,
+  onOpenChange,
+  onSuccess,
+  initialData,
+}: Props) {
   // If editing an existing project, use the old form logic.
   // The new chat interface is for creating *new* projects.
   const isEditing = !!initialData
@@ -48,9 +57,9 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
   // Chat State (for Create)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [inputValue, setInputValue] = useState('')
-  const [attachedImages, setAttachedImages] = useState<{ id: string; url: string; file: File }[]>(
-    [],
-  )
+  const [attachedImages, setAttachedImages] = useState<
+    { id: string; url: string; file: File }[]
+  >([])
   const [isChatLoading, setIsChatLoading] = useState(false)
   const [isCreatingProject, setIsCreatingProject] = useState(false)
 
@@ -101,7 +110,9 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
     }
   }
 
-  const handleChatImageAttach = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChatImageAttach = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     const files = Array.from(e.target.files || [])
     if (files.length === 0) return
 
@@ -269,7 +280,11 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={isEditing ? '' : 'max-w-2xl h-[85vh] flex flex-col p-0 overflow-hidden'}
+        className={
+          isEditing
+            ? ''
+            : 'max-w-2xl h-[85vh] flex flex-col p-0 overflow-hidden'
+        }
       >
         {isEditing ? (
           <>
@@ -294,12 +309,20 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                 <div className="flex items-center gap-4">
                   <div
                     className="w-32 h-32 border-2 border-dashed rounded-lg flex items-center justify-center bg-muted/50 overflow-hidden cursor-pointer hover:bg-muted transition-colors relative"
-                    onClick={() => document.getElementById('project-cover')?.click()}
+                    onClick={() =>
+                      document.getElementById('project-cover')?.click()
+                    }
                   >
                     {preview ? (
-                      <img src={preview} alt="Preview" className="w-full h-full object-cover" />
+                      <img
+                        src={preview}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
+                      />
                     ) : (
-                      <span className="text-sm text-muted-foreground">Upload</span>
+                      <span className="text-sm text-muted-foreground">
+                        Upload
+                      </span>
                     )}
                     <input
                       id="project-cover"
@@ -336,7 +359,8 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
             <DialogHeader className="p-6 pb-2 border-b bg-muted/20 shrink-0">
               <DialogTitle>Create New Project</DialogTitle>
               <DialogDescription>
-                Chat with the AI to design your project structure and categories.
+                Chat with the AI to design your project structure and
+                categories.
               </DialogDescription>
             </DialogHeader>
 
@@ -353,7 +377,11 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                       {msg.role === 'user' ? (
                         <User className="h-5 w-5" />
                       ) : (
-                        <img src="/logo.webp" alt="AI" className="h-full w-full object-cover" />
+                        <img
+                          src="/logo.webp"
+                          alt="AI"
+                          className="h-full w-full object-cover"
+                        />
                       )}
                     </div>
 
@@ -364,7 +392,9 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                         <div
                           className={`px-4 py-2.5 rounded-2xl ${msg.role === 'user' ? 'bg-primary text-primary-foreground rounded-tr-sm' : 'bg-muted rounded-tl-sm text-foreground'}`}
                         >
-                          <p className="whitespace-pre-wrap text-sm">{msg.content}</p>
+                          <p className="whitespace-pre-wrap text-sm">
+                            {msg.content}
+                          </p>
                         </div>
                       )}
 
@@ -373,7 +403,10 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                           className={`flex flex-wrap gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                         >
                           {msg.images.map((img, i) => (
-                            <div key={i} className="h-20 w-20 rounded-md overflow-hidden border">
+                            <div
+                              key={i}
+                              className="h-20 w-20 rounded-md overflow-hidden border"
+                            >
                               <img
                                 src={img.url}
                                 alt="Attached"
@@ -384,57 +417,70 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                         </div>
                       )}
 
-                      {msg.toolCall && msg.toolCall.name === 'suggest_project_schema' && (
-                        <Card className="p-4 bg-background w-full border-primary/20 shadow-sm">
-                          <div className="space-y-4">
-                            <div>
-                              <h3 className="font-semibold text-lg flex items-center gap-2">
-                                <span className="text-primary">Project:</span>{' '}
-                                {msg.toolCall.arguments.projectName}
-                              </h3>
-                            </div>
+                      {msg.toolCall &&
+                        msg.toolCall.name === 'suggest_project_schema' && (
+                          <Card className="p-4 bg-background w-full border-primary/20 shadow-sm">
+                            <div className="space-y-4">
+                              <div>
+                                <h3 className="font-semibold text-lg flex items-center gap-2">
+                                  <span className="text-primary">Project:</span>{' '}
+                                  {msg.toolCall.arguments.projectName}
+                                </h3>
+                              </div>
 
-                            <div className="space-y-3">
-                              <h4 className="text-sm font-medium text-muted-foreground">
-                                Categories:
-                              </h4>
-                              {msg.toolCall.arguments.categories?.map((cat: any, i: number) => (
-                                <div key={i} className="border rounded-md p-3 bg-muted/30">
-                                  <div className="font-medium text-sm">{cat.name}</div>
-                                  <div className="text-xs text-muted-foreground mt-1 mb-2">
-                                    {cat.description}
-                                  </div>
-                                  <div className="flex flex-wrap gap-1.5 mt-2">
-                                    {cat.options?.map((opt: string, j: number) => (
-                                      <Badge
-                                        key={j}
-                                        variant="secondary"
-                                        className="text-[10px] px-1.5 py-0 h-5 font-normal"
-                                      >
-                                        {opt}
-                                      </Badge>
-                                    ))}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
+                              <div className="space-y-3">
+                                <h4 className="text-sm font-medium text-muted-foreground">
+                                  Categories:
+                                </h4>
+                                {msg.toolCall.arguments.categories?.map(
+                                  (cat: any, i: number) => (
+                                    <div
+                                      key={i}
+                                      className="border rounded-md p-3 bg-muted/30"
+                                    >
+                                      <div className="font-medium text-sm">
+                                        {cat.name}
+                                      </div>
+                                      <div className="text-xs text-muted-foreground mt-1 mb-2">
+                                        {cat.description}
+                                      </div>
+                                      <div className="flex flex-wrap gap-1.5 mt-2">
+                                        {cat.options?.map(
+                                          (opt: string, j: number) => (
+                                            <Badge
+                                              key={j}
+                                              variant="secondary"
+                                              className="text-[10px] px-1.5 py-0 h-5 font-normal"
+                                            >
+                                              {opt}
+                                            </Badge>
+                                          ),
+                                        )}
+                                      </div>
+                                    </div>
+                                  ),
+                                )}
+                              </div>
 
-                            <Button
-                              className="w-full mt-2"
-                              onClick={() => handleAcceptSchema(msg.toolCall?.arguments)}
-                              disabled={isCreatingProject}
-                            >
-                              {isCreatingProject ? (
-                                <>
-                                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Creating...
-                                </>
-                              ) : (
-                                'Create Project with this Schema'
-                              )}
-                            </Button>
-                          </div>
-                        </Card>
-                      )}
+                              <Button
+                                className="w-full mt-2"
+                                onClick={() =>
+                                  handleAcceptSchema(msg.toolCall?.arguments)
+                                }
+                                disabled={isCreatingProject}
+                              >
+                                {isCreatingProject ? (
+                                  <>
+                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />{' '}
+                                    Creating...
+                                  </>
+                                ) : (
+                                  'Create Project with this Schema'
+                                )}
+                              </Button>
+                            </div>
+                          </Card>
+                        )}
                     </div>
                   </div>
                 ))}
@@ -442,7 +488,11 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                 {isChatLoading && (
                   <div className="flex gap-4 flex-row">
                     <div className="shrink-0 h-8 w-8 rounded-full bg-muted flex items-center justify-center overflow-hidden border">
-                      <img src="/logo.webp" alt="AI" className="h-full w-full object-cover" />
+                      <img
+                        src="/logo.webp"
+                        alt="AI"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="px-4 py-3 rounded-2xl bg-muted rounded-tl-sm flex items-center gap-1">
                       <span
@@ -471,7 +521,11 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                       key={i}
                       className="relative h-14 w-14 rounded-md overflow-hidden border group"
                     >
-                      <img src={img.url} alt="Attached" className="h-full w-full object-cover" />
+                      <img
+                        src={img.url}
+                        alt="Attached"
+                        className="h-full w-full object-cover"
+                      />
                       <button
                         onClick={() => removeAttachedImage(i)}
                         className="absolute top-0.5 right-0.5 bg-black/50 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -484,13 +538,18 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                 </div>
               )}
 
-              <form onSubmit={handleSendMessage} className="flex items-end gap-2">
+              <form
+                onSubmit={handleSendMessage}
+                className="flex items-end gap-2"
+              >
                 <Button
                   type="button"
                   variant="outline"
                   size="icon"
                   className="shrink-0 rounded-full"
-                  onClick={() => document.getElementById('chat-image-upload')?.click()}
+                  onClick={() =>
+                    document.getElementById('chat-image-upload')?.click()
+                  }
                   disabled={isChatLoading || attachedImages.length >= 5}
                 >
                   <ImageIcon className="h-4 w-4" />
@@ -521,7 +580,10 @@ export function CreateProjectDialog({ open, onOpenChange, onSuccess, initialData
                   type="submit"
                   size="icon"
                   className="shrink-0 rounded-full bg-primary"
-                  disabled={isChatLoading || (!inputValue.trim() && attachedImages.length === 0)}
+                  disabled={
+                    isChatLoading ||
+                    (!inputValue.trim() && attachedImages.length === 0)
+                  }
                 >
                   <Send className="h-4 w-4" />
                 </Button>

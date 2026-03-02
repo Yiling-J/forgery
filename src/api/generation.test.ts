@@ -33,7 +33,10 @@ describe('Generation API', () => {
 
     const req = new Request('http://localhost/', {
       method: 'POST',
-      body: JSON.stringify({ dataIds: ['char1', 'eq1', 'eq2'], projectId: 'p1' }),
+      body: JSON.stringify({
+        dataIds: ['char1', 'eq1', 'eq2'],
+        projectId: 'p1',
+      }),
       headers: { 'Content-Type': 'application/json' },
     })
 

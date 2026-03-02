@@ -1,4 +1,9 @@
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/ui/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from '@/ui/components/ui/dialog'
 import { cn } from '@/ui/lib/utils'
 import React, { useState } from 'react'
 
@@ -9,7 +14,12 @@ interface EnlargableImageProps {
   imageClassName?: string
 }
 
-export function EnlargableImage({ src, alt, className, imageClassName }: EnlargableImageProps) {
+export function EnlargableImage({
+  src,
+  alt,
+  className,
+  imageClassName,
+}: EnlargableImageProps) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -21,7 +31,11 @@ export function EnlargableImage({ src, alt, className, imageClassName }: Enlarga
             className,
           )}
         >
-          <img src={src} alt={alt} className={cn('w-full h-full object-contain', imageClassName)} />
+          <img
+            src={src}
+            alt={alt}
+            className={cn('w-full h-full object-contain', imageClassName)}
+          />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors pointer-events-none" />
         </div>
       </DialogTrigger>
@@ -32,7 +46,11 @@ export function EnlargableImage({ src, alt, className, imageClassName }: Enlarga
       >
         <DialogTitle className="sr-only">{alt} Fullscreen</DialogTitle>
         <div className="flex h-[80vh] w-[80vw] items-center justify-center">
-          <img src={src} alt={`${alt} Fullscreen`} className="w-full h-full object-contain" />
+          <img
+            src={src}
+            alt={`${alt} Fullscreen`}
+            className="w-full h-full object-contain"
+          />
         </div>
       </DialogContent>
     </Dialog>

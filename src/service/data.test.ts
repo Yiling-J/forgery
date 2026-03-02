@@ -45,7 +45,10 @@ describe('DataService', () => {
     prismaMock.data.update.mockResolvedValueOnce({ id: '1', ...input })
     const result = await dataService.updateData('1', input)
     expect(result).toEqual({ id: '1', ...input })
-    expect(prismaMock.data.update).toHaveBeenCalledWith({ where: { id: '1' }, data: input })
+    expect(prismaMock.data.update).toHaveBeenCalledWith({
+      where: { id: '1' },
+      data: input,
+    })
   })
 
   test('deleteData should delete data item', async () => {

@@ -42,7 +42,9 @@ export const SelectionStage: React.FC<SelectionStageProps> = ({
                 <div className="flex items-center gap-4 flex-1 min-w-0">
                   <div className="flex flex-col gap-1 min-w-0 flex-1">
                     <div className="flex items-center gap-3">
-                      <h4 className="font-bold text-slate-800 text-sm truncate">{item.name}</h4>
+                      <h4 className="font-bold text-slate-800 text-sm truncate">
+                        {item.name}
+                      </h4>
                       <Badge
                         variant="outline"
                         className="text-[10px] bg-slate-100 text-slate-600 border-slate-200 font-mono uppercase tracking-wide shrink-0"
@@ -50,7 +52,9 @@ export const SelectionStage: React.FC<SelectionStageProps> = ({
                         {item.category}
                       </Badge>
                     </div>
-                    <p className="text-sm text-slate-500 truncate pr-2">{item.description}</p>
+                    <p className="text-sm text-slate-500 truncate pr-2">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
 

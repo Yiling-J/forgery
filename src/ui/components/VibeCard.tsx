@@ -98,7 +98,9 @@ export const VibeCard: React.FC<VibeCardProps> = ({
                           'text-red-600 focus:text-red-600 focus:bg-red-50',
                       )}
                     >
-                      {action.icon && <span className="mr-2 h-4 w-4">{action.icon}</span>}
+                      {action.icon && (
+                        <span className="mr-2 h-4 w-4">{action.icon}</span>
+                      )}
                       {action.name}
                     </DropdownMenuItem>
                   ))}

@@ -28,7 +28,9 @@ describe('CategoryService', () => {
   })
 
   test('listCategories should return categories', async () => {
-    prismaMock.category.findMany.mockResolvedValueOnce([{ id: '1', name: 'Test' }])
+    prismaMock.category.findMany.mockResolvedValueOnce([
+      { id: '1', name: 'Test' },
+    ])
     const result = await categoryService.listCategories('p1')
     expect(result).toEqual([{ id: '1', name: 'Test' }])
     expect(prismaMock.category.findMany).toHaveBeenCalledWith({
@@ -38,10 +40,15 @@ describe('CategoryService', () => {
   })
 
   test('getCategory should return a category', async () => {
-    prismaMock.category.findUnique.mockResolvedValueOnce({ id: '1', name: 'Test' })
+    prismaMock.category.findUnique.mockResolvedValueOnce({
+      id: '1',
+      name: 'Test',
+    })
     const result = await categoryService.getCategory('1')
     expect(result).toEqual({ id: '1', name: 'Test' })
-    expect(prismaMock.category.findUnique).toHaveBeenCalledWith({ where: { id: '1' } })
+    expect(prismaMock.category.findUnique).toHaveBeenCalledWith({
+      where: { id: '1' },
+    })
   })
 
   test('createCategory should create a category', async () => {
@@ -57,21 +64,31 @@ describe('CategoryService', () => {
     prismaMock.category.update.mockResolvedValueOnce({ id: '1', ...input })
     const result = await categoryService.updateCategory('1', input)
     expect(result).toEqual({ id: '1', ...input })
-    expect(prismaMock.category.update).toHaveBeenCalledWith({ where: { id: '1' }, data: input })
+    expect(prismaMock.category.update).toHaveBeenCalledWith({
+      where: { id: '1' },
+      data: input,
+    })
   })
 
   test('deleteCategory should delete a category', async () => {
     prismaMock.category.delete.mockResolvedValueOnce({ id: '1' })
     const result = await categoryService.deleteCategory('1')
     expect(result).toEqual({ id: '1' })
-    expect(prismaMock.category.delete).toHaveBeenCalledWith({ where: { id: '1' } })
+    expect(prismaMock.category.delete).toHaveBeenCalledWith({
+      where: { id: '1' },
+    })
   })
 
   test('listDataByCategory should return paginated data', async () => {
-    prismaMock.data.findMany.mockResolvedValueOnce([{ id: 'd1', name: 'Data 1' }])
+    prismaMock.data.findMany.mockResolvedValueOnce([
+      { id: 'd1', name: 'Data 1' },
+    ])
     prismaMock.data.count.mockResolvedValueOnce(1)
 
-    const result = await categoryService.listDataByCategory('cat1', { page: 1, limit: 10 })
+    const result = await categoryService.listDataByCategory('cat1', {
+      page: 1,
+      limit: 10,
+    })
 
     expect(result.items).toHaveLength(1)
     expect(result.total).toBe(1)

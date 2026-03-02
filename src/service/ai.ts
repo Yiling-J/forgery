@@ -35,8 +35,17 @@ export interface ChatResult<T = any> {
 
 // Generic AI service interface for flexibility
 export interface AIService {
-  generateText<T>(prompt: string, images: File[], schema?: z.ZodType<T>, step?: string): Promise<T>
-  generateImage(input: string | AIPart[], referenceImages?: File[], step?: string): Promise<string>
+  generateText<T>(
+    prompt: string,
+    images: File[],
+    schema?: z.ZodType<T>,
+    step?: string,
+  ): Promise<T>
+  generateImage(
+    input: string | AIPart[],
+    referenceImages?: File[],
+    step?: string,
+  ): Promise<string>
   chatWithTools<T>(
     messages: ChatMessage[],
     tools: ToolDefinition<T>[],
@@ -102,7 +111,10 @@ export class UnifiedAIService implements AIService {
     const modelString = await settingService.get(step)
     if (!modelString) {
       // Fallback defaults if not configured
-      if (step === CONFIG_KEYS.STEP_ANALYZE_MODEL || step === CONFIG_KEYS.STEP_BOUNDING_BOX_MODEL) {
+      if (
+        step === CONFIG_KEYS.STEP_ANALYZE_MODEL ||
+        step === CONFIG_KEYS.STEP_BOUNDING_BOX_MODEL
+      ) {
         return { provider: 'google', model: 'gemini-2.0-flash' }
       }
       return { provider: 'google', model: 'gemini-2.0-flash' }
@@ -138,7 +150,8 @@ export class UnifiedAIService implements AIService {
   ): Promise<ChatResult<T>> {
     const client = await this.getOpenAIClient()
 
-    const formattedMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = []
+    const formattedMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] =
+      []
 
     for (const msg of messages) {
       if (msg.role === 'system') {
@@ -167,17 +180,19 @@ export class UnifiedAIService implements AIService {
       }
     }
 
-    const openAiTools: OpenAI.Chat.Completions.ChatCompletionTool[] = tools.map((tool) => {
-      const parameters = zodToJsonSchema(tool.schema)
-      return {
-        type: 'function',
-        function: {
-          name: tool.name,
-          description: tool.description,
-          parameters: parameters as Record<string, unknown>,
-        },
-      }
-    })
+    const openAiTools: OpenAI.Chat.Completions.ChatCompletionTool[] = tools.map(
+      (tool) => {
+        const parameters = zodToJsonSchema(tool.schema)
+        return {
+          type: 'function',
+          function: {
+            name: tool.name,
+            description: tool.description,
+            parameters: parameters as Record<string, unknown>,
+          },
+        }
+      },
+    )
 
     const completion = await client.chat.completions.create({
       model: model,
@@ -200,7 +215,10 @@ export class UnifiedAIService implements AIService {
           arguments: JSON.parse(toolCall.function.arguments) as T,
         }
       } catch (e) {
-        console.error('Failed to parse tool arguments from OpenAI', toolCall.function.arguments)
+        console.error(
+          'Failed to parse tool arguments from OpenAI',
+          toolCall.function.arguments,
+        )
       }
     }
 
@@ -254,7 +272,9 @@ export class UnifiedAIService implements AIService {
       const functionDeclarations = tools.map((tool) => {
         // Simple conversion for Google GenAI structure from zod json schema
         // @ts-ignore
-        const jsonSchema = require('zod-to-json-schema').zodToJsonSchema(tool.schema)
+        const jsonSchema = require('zod-to-json-schema').zodToJsonSchema(
+          tool.schema,
+        )
 
         // Google SDK expects standard JSON schema properties but might not fully support everything Zod outputs.
         // We'll pass the base structure.
@@ -290,13 +310,18 @@ export class UnifiedAIService implements AIService {
     const candidate = result.candidates?.[0]
 
     // Collect text from parts
-    const textParts = candidate?.content?.parts?.filter((p) => 'text' in p).map((p) => p.text) || []
+    const textParts =
+      candidate?.content?.parts
+        ?.filter((p) => 'text' in p)
+        .map((p) => p.text) || []
     if (textParts.length > 0) {
       response.reply = textParts.join('\n')
     }
 
     // Check for tool calls
-    const toolCallPart = candidate?.content?.parts?.find((p) => 'functionCall' in p)
+    const toolCallPart = candidate?.content?.parts?.find(
+      (p) => 'functionCall' in p,
+    )
     if (toolCallPart && toolCallPart.functionCall) {
       response.toolCall = {
         name: toolCallPart.functionCall.name,
@@ -348,7 +373,9 @@ export class UnifiedAIService implements AIService {
     const completion = await client.chat.completions.create({
       model: model,
       messages: [{ role: 'user', content }],
-      response_format: schema ? zodResponseFormat(schema, 'result') : { type: 'json_object' },
+      response_format: schema
+        ? zodResponseFormat(schema, 'result')
+        : { type: 'json_object' },
     })
 
     const text = completion.choices[0].message.content
@@ -406,7 +433,8 @@ export class UnifiedAIService implements AIService {
     })
 
     // @ts-ignore
-    const textProp = typeof result.text === 'function' ? result.text() : result.text
+    const textProp =
+      typeof result.text === 'function' ? result.text() : result.text
     const text = typeof textProp === 'string' ? textProp : undefined
     if (!text) throw new Error('No text generated from Google')
 
@@ -459,7 +487,10 @@ export class UnifiedAIService implements AIService {
     }
   }
 
-  private async generateImageOpenAI(model: string, parts: AIPart[]): Promise<string> {
+  private async generateImageOpenAI(
+    model: string,
+    parts: AIPart[],
+  ): Promise<string> {
     const client = await this.getOpenAIClient()
     const promptParts: string[] = []
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -497,7 +528,10 @@ export class UnifiedAIService implements AIService {
     throw new Error('No image generated from OpenAI Image Edit API')
   }
 
-  private async generateImageGoogle(model: string, parts: AIPart[]): Promise<string> {
+  private async generateImageGoogle(
+    model: string,
+    parts: AIPart[],
+  ): Promise<string> {
     return this.generateImageFromParts(parts, model)
   }
 

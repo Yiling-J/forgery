@@ -34,7 +34,11 @@ export class AssetService {
   }
 
   // New method to handle already saved files
-  async createAssetRecord(params: { path: string; name: string; type: string }) {
+  async createAssetRecord(params: {
+    path: string
+    name: string
+    type: string
+  }) {
     return prisma.asset.create({
       data: {
         name: params.name,

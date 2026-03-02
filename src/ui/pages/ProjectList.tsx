@@ -33,7 +33,11 @@ export default function ProjectList() {
 
   const handleDelete = async (id: string, e: React.MouseEvent) => {
     e.preventDefault()
-    if (!confirm('Are you sure you want to delete this project? All associated data will be lost.'))
+    if (
+      !confirm(
+        'Are you sure you want to delete this project? All associated data will be lost.',
+      )
+    )
       return
 
     try {
@@ -51,7 +55,11 @@ export default function ProjectList() {
   }
 
   if (isLoading) {
-    return <div className="p-8 text-center text-muted-foreground">Loading projects...</div>
+    return (
+      <div className="p-8 text-center text-muted-foreground">
+        Loading projects...
+      </div>
+    )
   }
 
   return (
@@ -59,7 +67,9 @@ export default function ProjectList() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-          <p className="text-muted-foreground mt-1">Manage your workspaces and collections.</p>
+          <p className="text-muted-foreground mt-1">
+            Manage your workspaces and collections.
+          </p>
         </div>
         <Button
           onClick={() => {
@@ -96,10 +106,14 @@ export default function ProjectList() {
                 </div>
                 <div className="p-4 flex flex-col flex-1 justify-between">
                   <div>
-                    <h3 className="font-semibold text-lg line-clamp-1">{project.name}</h3>
+                    <h3 className="font-semibold text-lg line-clamp-1">
+                      {project.name}
+                    </h3>
                     <p className="text-sm text-muted-foreground mt-1 flex gap-3">
                       <span>{project._count?.data || 0} Assets</span>
-                      <span>{project._count?.generations || 0} Generations</span>
+                      <span>
+                        {project._count?.generations || 0} Generations
+                      </span>
                     </p>
                   </div>
                   <div className="flex justify-end pt-2 gap-2 opacity-0 group-hover:opacity-100 transition-opacity">

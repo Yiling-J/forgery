@@ -33,13 +33,19 @@ mock.module('openai', () => {
     // Mock helper function
     toFile: mock((data: unknown) => Promise.resolve({ data })),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    zodResponseFormat: (schema: any) => ({ type: 'json_schema', json_schema: { schema } }),
+    zodResponseFormat: (schema: any) => ({
+      type: 'json_schema',
+      json_schema: { schema },
+    }),
   }
 })
 
 mock.module('openai/helpers/zod', () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  zodResponseFormat: (schema: any) => ({ type: 'json_schema', json_schema: { schema } }),
+  zodResponseFormat: (schema: any) => ({
+    type: 'json_schema',
+    json_schema: { schema },
+  }),
 }))
 
 // Mock Google GenAI
@@ -88,7 +94,12 @@ describe('UnifiedAIService', () => {
       choices: [{ message: { content: '{"result": "success"}' } }],
     })
 
-    const result = await aiService.generateText('prompt', [], undefined, 'step_analyze_model')
+    const result = await aiService.generateText(
+      'prompt',
+      [],
+      undefined,
+      'step_analyze_model',
+    )
 
     expect(result).toEqual({ result: 'success' })
     expect(mockOpenAIClient.chat.completions.create).toHaveBeenCalled()
@@ -110,11 +121,17 @@ describe('UnifiedAIService', () => {
       text: () => '{"result": "success"}',
     })
 
-    const result = await aiService.generateText('prompt', [], undefined, 'step_analyze_model')
+    const result = await aiService.generateText(
+      'prompt',
+      [],
+      undefined,
+      'step_analyze_model',
+    )
 
     expect(result).toEqual({ result: 'success' })
     expect(mockGoogleGenAIClient.models.generateContent).toHaveBeenCalled()
-    const callArgs = mockGoogleGenAIClient.models.generateContent.mock.calls[0][0]
+    const callArgs =
+      mockGoogleGenAIClient.models.generateContent.mock.calls[0][0]
     expect(callArgs.model).toBe('gemini-1.5-pro')
     expect(mockOpenAIClient.chat.completions.create).not.toHaveBeenCalled()
   })
@@ -141,7 +158,11 @@ describe('UnifiedAIService', () => {
       { inlineData: { mimeType: 'image/png', data: 'imagedata' } },
     ]
 
-    const result = await aiService.generateImage(parts, [], 'step_generation_model')
+    const result = await aiService.generateImage(
+      parts,
+      [],
+      'step_generation_model',
+    )
 
     expect(result).toBe('data:image/png;base64,base64image')
     expect(mockOpenAIClient.images.edit).toHaveBeenCalled()
@@ -178,7 +199,11 @@ describe('UnifiedAIService', () => {
     })
 
     const parts = [{ text: 'test prompt' }]
-    const result = await aiService.generateImage(parts, [], 'step_generation_model')
+    const result = await aiService.generateImage(
+      parts,
+      [],
+      'step_generation_model',
+    )
 
     expect(result).toBe('data:image/png;base64,base64image')
     expect(mockGoogleGenAIClient.models.generateContent).toHaveBeenCalled()

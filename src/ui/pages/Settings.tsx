@@ -2,10 +2,21 @@ import { client } from '@/ui/client'
 import { ExtractionFlowDesigner } from '@/ui/components/ExtractionFlowDesigner'
 import { PageHeader } from '@/ui/components/PageHeader'
 import { Button } from '@/ui/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/ui/components/ui/card'
 import { Input } from '@/ui/components/ui/input'
 import { Label } from '@/ui/components/ui/label'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/components/ui/tabs'
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/ui/components/ui/tabs'
 import { useToast } from '@/ui/hooks/use-toast'
 import { InferResponseType } from 'hono/client'
 import { Loader2, Plus, Trash2 } from 'lucide-react'
@@ -36,7 +47,9 @@ export default function Settings() {
 
   const fetchCategories = async () => {
     try {
-      const res = await client.categories.$get({ query: { projectId: 'default' } })
+      const res = await client.categories.$get({
+        query: { projectId: 'default' },
+      })
       if (res.ok) {
         const data = await res.json()
         setCategories(data)
@@ -61,7 +74,9 @@ export default function Settings() {
         setGoogleTextModels(JSON.parse(data['google_text_models'] || '[]'))
         setGoogleImageModels(JSON.parse(data['google_image_models'] || '[]'))
       } else {
-        throw new Error(`Failed to fetch settings: ${res.status} ${res.statusText}`)
+        throw new Error(
+          `Failed to fetch settings: ${res.status} ${res.statusText}`,
+        )
       }
     } catch (error) {
       console.error('Failed to fetch settings', error)
@@ -90,7 +105,9 @@ export default function Settings() {
       })
 
       if (!res.ok) {
-        throw new Error(`Failed to save setting: ${res.status} ${res.statusText}`)
+        throw new Error(
+          `Failed to save setting: ${res.status} ${res.statusText}`,
+        )
       }
 
       setSettings((prev) => ({ ...prev, [key]: value }))
@@ -111,7 +128,11 @@ export default function Settings() {
     }
   }
 
-  const updateModelList = async (key: string, list: string[], setList: (l: string[]) => void) => {
+  const updateModelList = async (
+    key: string,
+    list: string[],
+    setList: (l: string[]) => void,
+  ) => {
     const value = JSON.stringify(list)
     await saveSetting(key, value)
     setList(list)
@@ -147,9 +168,17 @@ export default function Settings() {
       <Button
         onClick={() => saveSetting(key, settings[key] || '')}
         disabled={isSaving || isSaved}
-        className={isSaved ? 'bg-green-600 hover:bg-green-700 text-white opacity-90' : ''}
+        className={
+          isSaved ? 'bg-green-600 hover:bg-green-700 text-white opacity-90' : ''
+        }
       >
-        {isSaving ? <Loader2 className="animate-spin" /> : isSaved ? 'Saved' : 'Save'}
+        {isSaving ? (
+          <Loader2 className="animate-spin" />
+        ) : isSaved ? (
+          'Saved'
+        ) : (
+          'Save'
+        )}
       </Button>
     )
   }
@@ -198,7 +227,9 @@ export default function Settings() {
             <Card className="border-slate-200 shadow-sm">
               <CardHeader>
                 <CardTitle>OpenAI Provider</CardTitle>
-                <CardDescription>Configure OpenAI API settings and models.</CardDescription>
+                <CardDescription>
+                  Configure OpenAI API settings and models.
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid w-full items-center gap-1.5">
@@ -208,7 +239,9 @@ export default function Settings() {
                       id="openai_api_key"
                       type="password"
                       value={settings['openai_api_key'] || ''}
-                      onChange={(e) => handleInputChange('openai_api_key', e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange('openai_api_key', e.target.value)
+                      }
                       placeholder="sk-..."
                       className="font-mono text-sm"
                     />
@@ -221,7 +254,9 @@ export default function Settings() {
                     <Input
                       id="openai_base_url"
                       value={settings['openai_base_url'] || ''}
-                      onChange={(e) => handleInputChange('openai_base_url', e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange('openai_base_url', e.target.value)
+                      }
                       placeholder="https://api.openai.com/v1"
                       className="font-mono text-sm"
                     />
@@ -233,20 +268,40 @@ export default function Settings() {
                   title="Text Models"
                   models={openaiTextModels}
                   onAdd={(m) =>
-                    addModel(openaiTextModels, setOpenaiTextModels, 'openai_text_models', m)
+                    addModel(
+                      openaiTextModels,
+                      setOpenaiTextModels,
+                      'openai_text_models',
+                      m,
+                    )
                   }
                   onRemove={(m) =>
-                    removeModel(openaiTextModels, setOpenaiTextModels, 'openai_text_models', m)
+                    removeModel(
+                      openaiTextModels,
+                      setOpenaiTextModels,
+                      'openai_text_models',
+                      m,
+                    )
                   }
                 />
                 <ModelList
                   title="Image Models"
                   models={openaiImageModels}
                   onAdd={(m) =>
-                    addModel(openaiImageModels, setOpenaiImageModels, 'openai_image_models', m)
+                    addModel(
+                      openaiImageModels,
+                      setOpenaiImageModels,
+                      'openai_image_models',
+                      m,
+                    )
                   }
                   onRemove={(m) =>
-                    removeModel(openaiImageModels, setOpenaiImageModels, 'openai_image_models', m)
+                    removeModel(
+                      openaiImageModels,
+                      setOpenaiImageModels,
+                      'openai_image_models',
+                      m,
+                    )
                   }
                 />
               </CardContent>
@@ -256,7 +311,9 @@ export default function Settings() {
             <Card className="border-slate-200 shadow-sm">
               <CardHeader>
                 <CardTitle>Google Provider</CardTitle>
-                <CardDescription>Configure Google Gemini API settings and models.</CardDescription>
+                <CardDescription>
+                  Configure Google Gemini API settings and models.
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid w-full items-center gap-1.5">
@@ -266,7 +323,9 @@ export default function Settings() {
                       id="google_api_key"
                       type="password"
                       value={settings['google_api_key'] || ''}
-                      onChange={(e) => handleInputChange('google_api_key', e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange('google_api_key', e.target.value)
+                      }
                       placeholder="AIza..."
                       className="font-mono text-sm"
                     />
@@ -278,20 +337,40 @@ export default function Settings() {
                   title="Text Models"
                   models={googleTextModels}
                   onAdd={(m) =>
-                    addModel(googleTextModels, setGoogleTextModels, 'google_text_models', m)
+                    addModel(
+                      googleTextModels,
+                      setGoogleTextModels,
+                      'google_text_models',
+                      m,
+                    )
                   }
                   onRemove={(m) =>
-                    removeModel(googleTextModels, setGoogleTextModels, 'google_text_models', m)
+                    removeModel(
+                      googleTextModels,
+                      setGoogleTextModels,
+                      'google_text_models',
+                      m,
+                    )
                   }
                 />
                 <ModelList
                   title="Image Models"
                   models={googleImageModels}
                   onAdd={(m) =>
-                    addModel(googleImageModels, setGoogleImageModels, 'google_image_models', m)
+                    addModel(
+                      googleImageModels,
+                      setGoogleImageModels,
+                      'google_image_models',
+                      m,
+                    )
                   }
                   onRemove={(m) =>
-                    removeModel(googleImageModels, setGoogleImageModels, 'google_image_models', m)
+                    removeModel(
+                      googleImageModels,
+                      setGoogleImageModels,
+                      'google_image_models',
+                      m,
+                    )
                   }
                 />
               </CardContent>
@@ -301,7 +380,8 @@ export default function Settings() {
           <TabsContent value="models">
             <div className="mb-4 ml-1">
               <p className="text-sm text-slate-500">
-                Configure the AI models used for each step of the asset generation pipeline.
+                Configure the AI models used for each step of the asset
+                generation pipeline.
               </p>
             </div>
 
@@ -372,7 +452,9 @@ function ModelList({
           </div>
         ))}
         {models.length === 0 && (
-          <span className="text-sm text-slate-400 italic">No models configured.</span>
+          <span className="text-sm text-slate-400 italic">
+            No models configured.
+          </span>
         )}
       </div>
     </div>
