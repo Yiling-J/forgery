@@ -36,7 +36,7 @@ export default function Settings() {
 
   const fetchCategories = async () => {
     try {
-      const res = await client.categories.$get()
+      const res = await client.categories.$get({ query: { projectId: 'default' } })
       if (res.ok) {
         const data = await res.json()
         setCategories(data)

@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { client } from '../client'
-import { CreateLookDialog } from '../components/CreateLookDialog'
 import { DeleteConfirmDialog } from '../components/DeleteConfirmDialog'
 import { LookDetailsDialog } from '../components/LookDetailsDialog'
 import { PageHeader } from '../components/PageHeader'
@@ -24,13 +23,12 @@ type DataItem = InferResponseType<typeof client.data[':id']['$get']>
 type GenerationItem = InferResponseType<typeof client.data[':id']['generations']['$get']>['items'][number]
 
 export default function DataDetailPage() {
-  const { id, projectId } = useParams<{ id: string; projectId: string }>()
+  const { id } = useParams<{ id: string; projectId: string }>()
   const navigate = useNavigate()
   // @ts-ignore
   const [dataItem, setDataItem] = useState<DataItem | null>(null)
   const [generations, setGenerations] = useState<GenerationItem[]>([])
   const [loading, setLoading] = useState(true)
-  const [createLookOpen, setCreateLookOpen] = useState(false)
   const [selectedLook, setSelectedLook] = useState<GenerationItem | null>(null)
   const [lookDetailsOpen, setLookDetailsOpen] = useState(false)
   const [deleteLookId, setDeleteLookId] = useState<string | null>(null)
@@ -84,7 +82,6 @@ export default function DataDetailPage() {
 
   // @ts-ignore
   const categoryName = dataItem.category?.name || 'Item'
-  const isCharacter = categoryName === 'Character'
 
   return (
     <div className="px-8 pb-2 h-[calc(100vh-6rem)] flex flex-col bg-stone-50/30 relative">
@@ -100,16 +97,6 @@ export default function DataDetailPage() {
           >
             <ArrowLeft className="w-5 h-5" />
           </Button>
-        }
-        actions={
-          isCharacter && (
-            <Button
-              onClick={() => setCreateLookOpen(true)}
-              className="bg-stone-900 hover:bg-stone-800 text-white shadow-lg hover:shadow-xl transition-all"
-            >
-              <Plus className="mr-2 h-4 w-4" /> Create New Look
-            </Button>
-          )
         }
         className="mb-6 shrink-0"
       />
@@ -160,13 +147,7 @@ export default function DataDetailPage() {
               </div>
               <div className="text-center">
                 <p className="font-medium text-stone-600">No looks generated yet.</p>
-                {isCharacter && <p className="text-xs mt-1">Create your first look to get started.</p>}
               </div>
-              {isCharacter && (
-                <Button variant="outline" onClick={() => setCreateLookOpen(true)}>
-                  Create Look
-                </Button>
-              )}
             </div>
           ) : (
             <ScrollArea className="grow overflow-hidden">
@@ -240,13 +221,6 @@ export default function DataDetailPage() {
           )}
         </div>
       </div>
-
-      <CreateLookDialog
-        open={createLookOpen}
-        onOpenChange={setCreateLookOpen}
-        characterId={id || ''}
-        onSuccess={() => id && fetchData(id)}
-      />
 
       <LookDetailsDialog
         open={lookDetailsOpen}

@@ -1,14 +1,6 @@
-import { InferResponseType } from 'hono/client'
-import {
-  Calendar,
-  Edit,
-  MoreHorizontal,
-  Pencil,
-  Plus,
-  Trash2,
-  X,
-} from 'lucide-react'
+import { Plus } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { client } from '../client'
 import { Category, CollectionItem } from '../hooks/use-category'
@@ -47,6 +39,7 @@ export const CollectionDialog: React.FC<CollectionDialogProps> = ({
   const [availableItems, setAvailableItems] = useState<any[]>([])
   const [loading, setLoading] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const { projectId } = useParams()
 
   useEffect(() => {
     if (open) {
@@ -108,6 +101,7 @@ export const CollectionDialog: React.FC<CollectionDialogProps> = ({
             description,
             prompt,
             categoryId: category.id,
+            projectId: projectId!,
             dataIds: selectedItems,
           },
         })

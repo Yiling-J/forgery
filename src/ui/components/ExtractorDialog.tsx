@@ -1,6 +1,6 @@
-import { InferResponseType } from 'hono/client'
 import { Loader2, Play, Sparkles } from 'lucide-react'
 import React, { useEffect, useRef, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { client } from '../client'
 import { CandidateAsset, ExtractedAsset } from '../types'
@@ -50,6 +50,8 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
   // Models
   const [availableModels, setAvailableModels] = useState<string[]>([])
   const [defaultModel, setDefaultModel] = useState<string>('')
+
+  const { projectId } = useParams()
 
   // Refs for cleanup
   const analyzeController = useRef<AbortController | null>(null)
@@ -304,6 +306,7 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
           json: {
             name: collectionName,
             categoryId: category.id,
+            projectId: projectId!,
             dataIds,
           },
         })

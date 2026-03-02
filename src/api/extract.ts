@@ -100,6 +100,7 @@ const route = app
             name,
             description,
             option,
+            project: { connect: { id: categoryRecord.projectId } },
             category: { connect: { id: categoryRecord.id } },
             image: { connect: { id: assetRecord.id } },
           })
@@ -109,6 +110,7 @@ const route = app
             name,
             description,
             option,
+            project: { connect: { id: categoryRecord.projectId } },
             category: { connect: { id: categoryRecord.id } },
             image: { connect: { id: assetRecord.id } },
           })
@@ -118,6 +120,7 @@ const route = app
           name,
           description,
           option,
+          project: { connect: { id: categoryRecord.projectId } },
           category: { connect: { id: categoryRecord.id } },
           image: { connect: { id: assetRecord.id } },
         })

@@ -55,10 +55,11 @@ const createSchema = z.object({
 })
 
 const createRoute = listRoute.post('/', zValidator('json', createSchema), async (c) => {
-  const { imagePrompt, options, ...rest } = c.req.valid('json')
+  const { imagePrompt, options, projectId, ...rest } = c.req.valid('json')
 
   const data = {
     ...rest,
+    project: { connect: { id: projectId } },
     imagePrompt: JSON.stringify(imagePrompt),
     options: JSON.stringify(options),
   }

@@ -2,8 +2,6 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { prisma } from '../../db'
 import { assetService } from '../asset'
-import { categoryService } from '../category'
-import { projectService } from '../project'
 
 // Types
 interface AssetData {
