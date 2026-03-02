@@ -1,4 +1,3 @@
-import { InferResponseType } from 'hono/client'
 import { Upload } from 'lucide-react'
 import React, { useRef, useState } from 'react'
 import { toast } from 'sonner'

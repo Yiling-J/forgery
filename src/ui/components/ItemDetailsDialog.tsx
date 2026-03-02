@@ -1,15 +1,4 @@
-import { InferResponseType } from 'hono/client'
-import {
-  Calendar,
-  Download,
-  Eye,
-  MoreHorizontal,
-  Pencil,
-  Trash2,
-  X,
-} from 'lucide-react'
 import React, { useState } from 'react'
-import { toast } from 'sonner'
 import { client } from '../client'
 import { DataItem } from '../hooks/use-category'
 import { Button } from './ui/button'

@@ -1,4 +1,3 @@
-import { InferResponseType } from 'hono/client'
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -9,11 +8,7 @@ import { DeleteConfirmDialog } from '../components/DeleteConfirmDialog'
 import { PageHeader } from '../components/PageHeader'
 import { VibeCard } from '../components/VibeCard'
 import { Button } from '../components/ui/button'
-import { useInfiniteScroll } from '../hooks/use-infinite-scroll'
 import { useCategory } from '../hooks/use-category'
-
-// Use Data API response type now
-type DataItem = InferResponseType<typeof client.data.$post>
 
 const getCharacterColor = (name: string) => {
   const colors = [
@@ -36,7 +31,7 @@ export default function Characters() {
 
   // Use generic Data hook but filtering by 'Character' category
   // Destructure dataRef to attach to loading element
-  const { category, dataItems: items, loadingData: loading, resetData, dataRef } = useCategory(projectId, 'Character')
+  const { dataItems: items, loadingData: loading, resetData, dataRef } = useCategory(projectId, 'Character')
 
   return (
     <div className="w-full h-full px-4 flex flex-col text-slate-900 relative">
