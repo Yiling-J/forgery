@@ -27,8 +27,8 @@ describe('DataService', () => {
     const result = await dataService.getData('1')
     expect(result).toEqual({ id: '1', name: 'Item' })
     expect(prismaMock.data.findUnique).toHaveBeenCalledWith({
-        where: { id: '1' },
-        include: { image: true, category: true }
+      where: { id: '1' },
+      include: { image: true, category: true },
     })
   })
 

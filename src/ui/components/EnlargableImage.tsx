@@ -1,41 +1,27 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/ui/components/ui/dialog";
-import { cn } from "@/ui/lib/utils";
-import React, { useState } from "react";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/ui/components/ui/dialog'
+import { cn } from '@/ui/lib/utils'
+import React, { useState } from 'react'
 
 interface EnlargableImageProps {
-  src: string;
-  alt: string;
-  className?: string;
-  imageClassName?: string;
+  src: string
+  alt: string
+  className?: string
+  imageClassName?: string
 }
 
-export function EnlargableImage({
-  src,
-  alt,
-  className,
-  imageClassName,
-}: EnlargableImageProps) {
-  const [open, setOpen] = useState(false);
+export function EnlargableImage({ src, alt, className, imageClassName }: EnlargableImageProps) {
+  const [open, setOpen] = useState(false)
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <div
           className={cn(
-            "relative cursor-zoom-in group overflow-hidden rounded-lg border border-slate-200 bg-slate-50",
+            'relative cursor-zoom-in group overflow-hidden rounded-lg border border-slate-200 bg-slate-50',
             className,
           )}
         >
-          <img
-            src={src}
-            alt={alt}
-            className={cn("w-full h-full object-contain", imageClassName)}
-          />
+          <img src={src} alt={alt} className={cn('w-full h-full object-contain', imageClassName)} />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors pointer-events-none" />
         </div>
       </DialogTrigger>
@@ -46,13 +32,9 @@ export function EnlargableImage({
       >
         <DialogTitle className="sr-only">{alt} Fullscreen</DialogTitle>
         <div className="flex h-[80vh] w-[80vw] items-center justify-center">
-          <img
-            src={src}
-            alt={`${alt} Fullscreen`}
-            className="w-full h-full object-contain"
-          />
+          <img src={src} alt={`${alt} Fullscreen`} className="w-full h-full object-contain" />
         </div>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

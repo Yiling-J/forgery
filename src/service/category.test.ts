@@ -31,7 +31,10 @@ describe('CategoryService', () => {
     prismaMock.category.findMany.mockResolvedValueOnce([{ id: '1', name: 'Test' }])
     const result = await categoryService.listCategories('p1')
     expect(result).toEqual([{ id: '1', name: 'Test' }])
-    expect(prismaMock.category.findMany).toHaveBeenCalledWith({ where: { projectId: 'p1' }, orderBy: { name: 'asc' } })
+    expect(prismaMock.category.findMany).toHaveBeenCalledWith({
+      where: { projectId: 'p1' },
+      orderBy: { name: 'asc' },
+    })
   })
 
   test('getCategory should return a category', async () => {
@@ -83,8 +86,10 @@ describe('CategoryService', () => {
 
     await categoryService.listDataByCategory('cat1', { option: 'Opt1' })
 
-    expect(prismaMock.data.findMany).toHaveBeenCalledWith(expect.objectContaining({
-        where: expect.objectContaining({ option: 'Opt1' })
-    }))
+    expect(prismaMock.data.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ option: 'Opt1' }),
+      }),
+    )
   })
 })

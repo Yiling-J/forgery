@@ -31,14 +31,16 @@ export class ExtractionService {
       throw new Error('No enabled categories found.')
     }
 
-    const categoryDescriptions = categories.map((c) => {
-       const opts = JSON.parse(c.options || '[]')
-       let desc = `- Category: "${c.name}"\n  Description: ${c.description}\n  Max Items: ${c.maxCount}`
-       if (opts.length > 0) {
+    const categoryDescriptions = categories
+      .map((c) => {
+        const opts = JSON.parse(c.options || '[]')
+        let desc = `- Category: "${c.name}"\n  Description: ${c.description}\n  Max Items: ${c.maxCount}`
+        if (opts.length > 0) {
           desc += `\n  Options: ${opts.join(', ')} (Assign best fitting option to 'option' field)`
-       }
-       return desc
-    }).join('\n')
+        }
+        return desc
+      })
+      .join('\n')
 
     const prompt = `
 Task: Character Asset Identification for Extraction
@@ -60,32 +62,38 @@ The value for each key must be either a single item object or an array of item o
 `
 
     const itemSchema = z.object({
-        name: z.string(),
-        description: z.string(),
-        option: z.string().optional()
+      name: z.string(),
+      description: z.string(),
+      option: z.string().optional(),
     })
 
     // Construct dynamic schema
     const schemaShape: Record<string, z.ZodTypeAny> = {}
     for (const cat of categories) {
-        if (cat.maxCount > 1) {
-            schemaShape[cat.name] = z.array(itemSchema)
-        } else {
-            schemaShape[cat.name] = itemSchema
-        }
+      if (cat.maxCount > 1) {
+        schemaShape[cat.name] = z.array(itemSchema)
+      } else {
+        schemaShape[cat.name] = itemSchema
+      }
     }
 
     const responseSchema = z.object(schemaShape)
 
-    const file = typeof fileOrPath === 'string' ? (Bun.file(fileOrPath) as unknown as File) : fileOrPath
+    const file =
+      typeof fileOrPath === 'string' ? (Bun.file(fileOrPath) as unknown as File) : fileOrPath
 
     try {
-        const result = await aiService.generateText(prompt, [file], responseSchema, 'step_analyze_model')
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return result as Record<string, any>
+      const result = await aiService.generateText(
+        prompt,
+        [file],
+        responseSchema,
+        'step_analyze_model',
+      )
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return result as Record<string, any>
     } catch (e) {
-        console.error("Analysis failed", e)
-        throw e
+      console.error('Analysis failed', e)
+      throw e
     }
   }
 
@@ -96,56 +104,57 @@ The value for each key must be either a single item object or an array of item o
     fileOrPath: File | string,
     categoryName: string,
     variables: Record<string, string>,
-    model?: string
+    model?: string,
   ): Promise<string> {
-     // 1. Get Category Prompt
-     const category = await prisma.category.findFirst({ where: { name: categoryName } })
-     if (!category) throw new Error(`Category ${categoryName} not found`)
+    // 1. Get Category Prompt
+    const category = await prisma.category.findFirst({ where: { name: categoryName } })
+    if (!category) throw new Error(`Category ${categoryName} not found`)
 
-     let imagePromptConfig: { text: string; imageIds: string[] }
-     try {
-         imagePromptConfig = JSON.parse(category.imagePrompt)
-     } catch {
-         // Fallback if invalid JSON
-         imagePromptConfig = { text: category.imagePrompt, imageIds: [] }
-     }
+    let imagePromptConfig: { text: string; imageIds: string[] }
+    try {
+      imagePromptConfig = JSON.parse(category.imagePrompt)
+    } catch {
+      // Fallback if invalid JSON
+      imagePromptConfig = { text: category.imagePrompt, imageIds: [] }
+    }
 
-     let promptText = imagePromptConfig.text || ''
+    let promptText = imagePromptConfig.text || ''
 
-     // 2. Handlebars replacement
-     for (const [key, value] of Object.entries(variables)) {
-         promptText = promptText.replace(new RegExp(`{{${key}}}`, 'g'), value || '')
-     }
-     // Remove unused variables
-     promptText = promptText.replace(/{{.*?}}/g, '')
+    // 2. Handlebars replacement
+    for (const [key, value] of Object.entries(variables)) {
+      promptText = promptText.replace(new RegExp(`{{${key}}}`, 'g'), value || '')
+    }
+    // Remove unused variables
+    promptText = promptText.replace(/{{.*?}}/g, '')
 
-     const file = typeof fileOrPath === 'string' ? (Bun.file(fileOrPath) as unknown as File) : fileOrPath
+    const file =
+      typeof fileOrPath === 'string' ? (Bun.file(fileOrPath) as unknown as File) : fileOrPath
 
-     // 3. Load reference images
-     const referenceImages: File[] = []
-     if (imagePromptConfig.imageIds && Array.isArray(imagePromptConfig.imageIds)) {
-         for (const assetId of imagePromptConfig.imageIds) {
-             const asset = await prisma.asset.findUnique({ where: { id: assetId } })
-             if (asset) {
-                 const fullPath = `data/files/${asset.path}`
-                 const assetFile = Bun.file(fullPath)
-                 if (await assetFile.exists()) {
-                     referenceImages.push(assetFile as unknown as File)
-                 }
-             }
-         }
-     }
+    // 3. Load reference images
+    const referenceImages: File[] = []
+    if (imagePromptConfig.imageIds && Array.isArray(imagePromptConfig.imageIds)) {
+      for (const assetId of imagePromptConfig.imageIds) {
+        const asset = await prisma.asset.findUnique({ where: { id: assetId } })
+        if (asset) {
+          const fullPath = `data/files/${asset.path}`
+          const assetFile = Bun.file(fullPath)
+          if (await assetFile.exists()) {
+            referenceImages.push(assetFile as unknown as File)
+          }
+        }
+      }
+    }
 
-     let modelToUse = model
-     if (!modelToUse) {
-         const catModelKey = `step_extract_cat_${category.id}_model`
-         const catModelValue = await settingService.get(catModelKey)
-         if (catModelValue) {
-             modelToUse = catModelValue
-         }
-     }
+    let modelToUse = model
+    if (!modelToUse) {
+      const catModelKey = `step_extract_cat_${category.id}_model`
+      const catModelValue = await settingService.get(catModelKey)
+      if (catModelValue) {
+        modelToUse = catModelValue
+      }
+    }
 
-     return aiService.generateImage(promptText, [file, ...referenceImages], modelToUse)
+    return aiService.generateImage(promptText, [file, ...referenceImages], modelToUse)
   }
 }
 

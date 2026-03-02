@@ -65,7 +65,8 @@ const route = app
     })
   })
   .post('/item', zValidator('json', itemExtractSchema), async (c) => {
-    const { imagePath, name, description, category, option, model, hint, previousDataId } = c.req.valid('json')
+    const { imagePath, name, description, category, option, model, hint, previousDataId } =
+      c.req.valid('json')
 
     try {
       // Extract asset
@@ -89,7 +90,7 @@ const route = app
       // Get Category ID
       const categoryRecord = await prisma.category.findFirst({ where: { name: category } })
       if (!categoryRecord) {
-          throw new Error(`Category ${category} not found`)
+        throw new Error(`Category ${category} not found`)
       }
 
       let dataItem

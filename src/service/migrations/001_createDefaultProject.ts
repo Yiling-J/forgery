@@ -72,14 +72,18 @@ export async function run() {
   // Create default categories
   const categoriesToCreate = [
     { name: 'Character', description: 'Base characters' },
-    { name: 'Equipment', description: 'Clothing and accessories', options: ['Head', 'Top', 'Bottom', 'Shoes'] },
+    {
+      name: 'Equipment',
+      description: 'Clothing and accessories',
+      options: ['Head', 'Top', 'Bottom', 'Shoes'],
+    },
     { name: 'Pose', description: 'Character poses' },
-    { name: 'Expression', description: 'Facial expressions' }
+    { name: 'Expression', description: 'Facial expressions' },
   ]
 
   for (const catData of categoriesToCreate) {
     const existing = await prisma.category.findFirst({
-      where: { name: catData.name, projectId: project.id }
+      where: { name: catData.name, projectId: project.id },
     })
     if (!existing) {
       await prisma.category.create({
@@ -90,8 +94,8 @@ export async function run() {
           options: JSON.stringify(catData.options || []),
           maxCount: 9,
           withImage: true,
-          projectId: project.id
-        }
+          projectId: project.id,
+        },
       })
     }
   }
@@ -135,7 +139,7 @@ export async function run() {
             description: item.description || '',
             imageId: asset.id,
             categoryId: charCategory.id,
-            projectId: project.id
+            projectId: project.id,
           },
         })
       }
@@ -159,8 +163,8 @@ export async function run() {
             option: item.category,
             categoryId: equipCategory.id,
             imageId: asset.id,
-            projectId: project.id
-          }
+            projectId: project.id,
+          },
         })
       }
     }
@@ -182,8 +186,8 @@ export async function run() {
             description: item.name,
             categoryId: poseCategory.id,
             imageId: asset.id,
-            projectId: project.id
-          }
+            projectId: project.id,
+          },
         })
       }
     }
@@ -205,8 +209,8 @@ export async function run() {
             description: item.name,
             categoryId: exprCategory.id,
             imageId: asset.id,
-            projectId: project.id
-          }
+            projectId: project.id,
+          },
         })
       }
     }
@@ -248,9 +252,9 @@ export async function run() {
             imageId: asset.id,
             projectId: project.id,
             data: {
-              create: validConnections.map(d => ({ data: { connect: { id: d.id } } }))
-            }
-          }
+              create: validConnections.map((d) => ({ data: { connect: { id: d.id } } })),
+            },
+          },
         })
       }
     }

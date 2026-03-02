@@ -26,7 +26,7 @@ import app from './category'
 describe('Category API', () => {
   test('GET / should list categories', async () => {
     categoryServiceMock.listCategories.mockResolvedValueOnce([
-        { id: '1', name: 'Cat1', imagePrompt: '{}', options: '[]' }
+      { id: '1', name: 'Cat1', imagePrompt: '{}', options: '[]' },
     ])
 
     const res = await app.request('/?projectId=p1')
@@ -38,21 +38,21 @@ describe('Category API', () => {
 
   test('POST / should create category', async () => {
     categoryServiceMock.createCategory.mockResolvedValueOnce({
-        id: '2',
-        name: 'New',
-        imagePrompt: '{"text":"t","imageIds":[]}',
-        options: '[]'
+      id: '2',
+      name: 'New',
+      imagePrompt: '{"text":"t","imageIds":[]}',
+      options: '[]',
     })
 
     const res = await app.request('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            name: 'New',
-            projectId: 'p1',
-            imagePrompt: { text: 't', imageIds: [] },
-            options: []
-        })
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'New',
+        projectId: 'p1',
+        imagePrompt: { text: 't', imageIds: [] },
+        options: [],
+      }),
     })
 
     expect(res.status).toBe(201)
@@ -61,16 +61,16 @@ describe('Category API', () => {
 
   test('PATCH /:id should update category', async () => {
     categoryServiceMock.updateCategory.mockResolvedValueOnce({
-        id: '1',
-        name: 'Upd',
-        imagePrompt: '{}',
-        options: '[]'
+      id: '1',
+      name: 'Upd',
+      imagePrompt: '{}',
+      options: '[]',
     })
 
     const res = await app.request('/1', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'Upd' })
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Upd' }),
     })
 
     expect(res.status).toBe(200)
@@ -91,9 +91,9 @@ describe('Category API', () => {
     const res = await app.request('/1/data?page=1&limit=10&option=opt1')
     expect(res.status).toBe(200)
     expect(categoryServiceMock.listDataByCategory).toHaveBeenCalledWith('1', {
-        page: 1,
-        limit: 10,
-        option: 'opt1'
+      page: 1,
+      limit: 10,
+      option: 'opt1',
     })
   })
 
@@ -103,9 +103,9 @@ describe('Category API', () => {
     const res = await app.request('/1/collections?page=1&limit=10')
     expect(res.status).toBe(200)
     expect(collectionServiceMock.listCollections).toHaveBeenCalledWith({
-        page: 1,
-        limit: 10,
-        categoryId: '1'
+      page: 1,
+      limit: 10,
+      categoryId: '1',
     })
   })
 })

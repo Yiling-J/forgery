@@ -54,12 +54,12 @@ describe('GenerationService', () => {
     const { generationService } = await import(`./generation?v=${Date.now()}`)
 
     mockPrisma.data.findMany.mockResolvedValue([
-        {
-            id: 'char1',
-            name: 'Char1',
-            category: { name: 'Character' },
-            image: { path: 'char.png', type: 'image/png' },
-        }
+      {
+        id: 'char1',
+        name: 'Char1',
+        category: { name: 'Character' },
+        image: { path: 'char.png', type: 'image/png' },
+      },
     ])
 
     // Mock Bun.file
@@ -98,18 +98,18 @@ describe('GenerationService', () => {
     const { generationService } = await import(`./generation?v=${Date.now()}`)
 
     mockPrisma.data.findMany.mockResolvedValue([
-        {
-            id: 'char1',
-            name: 'Char1',
-            category: { name: 'Character' },
-            image: { path: 'char.png', type: 'image/png' },
-        },
-        {
-            id: 'pose1',
-            name: 'Test Pose',
-            category: { name: 'Pose' },
-            image: { path: 'pose.webp', type: 'image/webp' },
-        }
+      {
+        id: 'char1',
+        name: 'Char1',
+        category: { name: 'Character' },
+        image: { path: 'char.png', type: 'image/png' },
+      },
+      {
+        id: 'pose1',
+        name: 'Test Pose',
+        category: { name: 'Pose' },
+        image: { path: 'pose.webp', type: 'image/webp' },
+      },
     ])
 
     // Mock Bun.file

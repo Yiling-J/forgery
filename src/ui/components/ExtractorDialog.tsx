@@ -130,8 +130,8 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
     try {
       const response = await client.extract.analyze.$post({
         form: {
-            image: file,
-            category: category.name
+          image: file,
+          category: category.name,
         },
       })
 
@@ -167,15 +167,17 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
 
                 let newCandidates: CandidateAsset[] = []
                 if (Array.isArray(categoryResult)) {
-                    newCandidates = categoryResult.map((item: any) => ({
-                        ...item,
-                        category: category.name
-                    }))
+                  newCandidates = categoryResult.map((item: any) => ({
+                    ...item,
+                    category: category.name,
+                  }))
                 } else if (categoryResult) {
-                    newCandidates = [{
-                        ...categoryResult,
-                        category: category.name
-                    }]
+                  newCandidates = [
+                    {
+                      ...categoryResult,
+                      category: category.name,
+                    },
+                  ]
                 }
 
                 const path = data.imagePath as string
@@ -230,7 +232,12 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
     }
   }
 
-  const extractSingleItem = async (index: number, item: CandidateAsset, model?: string, hint?: string) => {
+  const extractSingleItem = async (
+    index: number,
+    item: CandidateAsset,
+    model?: string,
+    hint?: string,
+  ) => {
     // Update status to processing
     setExtractionStatuses((prev) => {
       const next = [...prev]
@@ -375,49 +382,49 @@ export const ExtractorDialog: React.FC<ExtractorDialogProps> = ({
 
         {/* Footer */}
         {stage !== 'extraction' && (
-        <DialogFooter className="px-6 py-4 border-t border-slate-200 bg-white shrink-0 flex-none">
-          {stage === 'upload' && (
-            <Button variant="outline" onClick={handleClose}>
-              Cancel
-            </Button>
-          )}
-
-          {stage === 'analyze' && (
-            <>
+          <DialogFooter className="px-6 py-4 border-t border-slate-200 bg-white shrink-0 flex-none">
+            {stage === 'upload' && (
               <Button variant="outline" onClick={handleClose}>
                 Cancel
               </Button>
-              <Button disabled={isAnalyzing} onClick={startAnalysis} className="min-w-[160px]">
-                {isAnalyzing ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    {statusMessage || 'Analyzing...'}
-                  </>
-                ) : (
-                  <>
-                    <Play className="mr-2 h-4 w-4" /> Start Extraction
-                  </>
-                )}
-              </Button>
-            </>
-          )}
+            )}
 
-          {stage === 'selection' && (
-            <>
-              <Button variant="outline" onClick={() => setStage('upload')}>
-                Back to Upload
-              </Button>
-              <Button
-                onClick={handleStartExtraction}
-                disabled={selectedIndices.length === 0}
-                className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white shadow-lg border-none hover:opacity-90 min-w-[160px]"
-              >
-                <Sparkles className="mr-2 h-4 w-4" />
-                Start Extraction ({selectedIndices.length})
-              </Button>
-            </>
-          )}
-        </DialogFooter>
+            {stage === 'analyze' && (
+              <>
+                <Button variant="outline" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button disabled={isAnalyzing} onClick={startAnalysis} className="min-w-[160px]">
+                  {isAnalyzing ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      {statusMessage || 'Analyzing...'}
+                    </>
+                  ) : (
+                    <>
+                      <Play className="mr-2 h-4 w-4" /> Start Extraction
+                    </>
+                  )}
+                </Button>
+              </>
+            )}
+
+            {stage === 'selection' && (
+              <>
+                <Button variant="outline" onClick={() => setStage('upload')}>
+                  Back to Upload
+                </Button>
+                <Button
+                  onClick={handleStartExtraction}
+                  disabled={selectedIndices.length === 0}
+                  className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white shadow-lg border-none hover:opacity-90 min-w-[160px]"
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Start Extraction ({selectedIndices.length})
+                </Button>
+              </>
+            )}
+          </DialogFooter>
         )}
       </DialogContent>
     </Dialog>

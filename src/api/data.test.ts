@@ -17,13 +17,13 @@ describe('Data API', () => {
     dataServiceMock.createData.mockResolvedValueOnce({ id: '1', name: 'Item' })
 
     const res = await app.request('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            name: 'Item',
-            categoryId: 'c1',
-            projectId: 'p1'
-        })
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Item',
+        categoryId: 'c1',
+        projectId: 'p1',
+      }),
     })
 
     expect(res.status).toBe(201)
@@ -34,9 +34,9 @@ describe('Data API', () => {
     dataServiceMock.updateData.mockResolvedValueOnce({ id: '1', name: 'Upd' })
 
     const res = await app.request('/1', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'Upd' })
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Upd' }),
     })
 
     expect(res.status).toBe(200)

@@ -23,7 +23,7 @@ const createRoute = app.post('/', zValidator('json', createSchema), async (c) =>
       ...rest,
       project: { connect: { id: projectId } },
       category: { connect: { id: categoryId } },
-      image: imageId ? { connect: { id: imageId } } : undefined
+      image: imageId ? { connect: { id: imageId } } : undefined,
     })
     return c.json(result, 201)
   } catch (e) {
@@ -47,9 +47,9 @@ const updateRoute = createRoute.patch('/:id', zValidator('json', updateSchema), 
 
   try {
     const result = await dataService.updateData(id, {
-        ...rest,
-        category: categoryId ? { connect: { id: categoryId } } : undefined,
-        image: imageId ? { connect: { id: imageId } } : undefined
+      ...rest,
+      category: categoryId ? { connect: { id: categoryId } } : undefined,
+      image: imageId ? { connect: { id: imageId } } : undefined,
     })
     return c.json(result)
   } catch (e) {
@@ -72,15 +72,15 @@ const deleteRoute = updateRoute.delete('/:id', async (c) => {
 
 // Get one
 const getRoute = deleteRoute.get('/:id', async (c) => {
-    const { id } = c.req.param()
-    try {
-        const item = await dataService.getData(id)
-        if (!item) return c.json({ error: 'Not found' }, 404)
-        return c.json(item)
-    } catch (e) {
-        console.error('Failed to get data', e)
-        return c.json({ error: 'Failed to get data' }, 500)
-    }
+  const { id } = c.req.param()
+  try {
+    const item = await dataService.getData(id)
+    if (!item) return c.json({ error: 'Not found' }, 404)
+    return c.json(item)
+  } catch (e) {
+    console.error('Failed to get data', e)
+    return c.json({ error: 'Failed to get data' }, 500)
+  }
 })
 
 const listGenerationsSchema = z.object({
@@ -89,16 +89,20 @@ const listGenerationsSchema = z.object({
 })
 
 // List Generations
-const listGenerationsRoute = getRoute.get('/:id/generations', zValidator('query', listGenerationsSchema), async (c) => {
+const listGenerationsRoute = getRoute.get(
+  '/:id/generations',
+  zValidator('query', listGenerationsSchema),
+  async (c) => {
     const { id } = c.req.param()
     const { page, limit } = c.req.valid('query')
     try {
-        const result = await dataService.listGenerations(id, { page, limit })
-        return c.json(result)
+      const result = await dataService.listGenerations(id, { page, limit })
+      return c.json(result)
     } catch (e) {
-        console.error('Failed to list generations', e)
-        return c.json({ error: 'Failed to list generations' }, 500)
+      console.error('Failed to list generations', e)
+      return c.json({ error: 'Failed to list generations' }, 500)
     }
-})
+  },
+)
 
 export default listGenerationsRoute

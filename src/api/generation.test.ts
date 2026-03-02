@@ -43,7 +43,7 @@ describe('Generation API', () => {
     expect(mockGenerationService.createGeneration).toHaveBeenCalledWith(
       ['char1', 'eq1', 'eq2'],
       'p1',
-      undefined
+      undefined,
     )
   })
 
@@ -66,7 +66,7 @@ describe('Generation API', () => {
     expect(mockGenerationService.createGeneration).toHaveBeenCalledWith(
       ['char1', 'eq1', 'eq2'],
       'p1',
-      'test prompt'
+      'test prompt',
     )
   })
 })
