@@ -1,21 +1,22 @@
-import { useState, useEffect, useRef } from 'react'
+import { Image as ImageIcon, Loader2, Send, User, X } from 'lucide-react'
+import logo from 'public/logo.webp'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { client } from '../client'
+import { Badge } from './ui/badge'
 import { Button } from './ui/button'
+import { Card } from './ui/card'
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-  DialogDescription,
 } from './ui/dialog'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { ScrollArea } from './ui/scroll-area'
-import { Card } from './ui/card'
-import { Badge } from './ui/badge'
-import { Send, Image as ImageIcon, X, Loader2, Bot, User } from 'lucide-react'
 
 interface Props {
   open: boolean
@@ -365,7 +366,7 @@ export function CreateProjectDialog({
               </DialogDescription>
             </DialogHeader>
 
-            <ScrollArea className="flex-1 p-6" ref={scrollAreaRef}>
+            <ScrollArea className="p-6 flex-1 min-h-0" ref={scrollAreaRef}>
               <div className="space-y-6 pb-4">
                 {messages.map((msg, idx) => (
                   <div
@@ -373,15 +374,15 @@ export function CreateProjectDialog({
                     className={`flex gap-4 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
                   >
                     <div
-                      className={`shrink-0 h-8 w-8 rounded-full flex items-center justify-center overflow-hidden border ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}
+                      className={`shrink-0 h-10 w-10 rounded-full flex items-center justify-center overflow-hidden border ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}
                     >
                       {msg.role === 'user' ? (
                         <User className="h-5 w-5" />
                       ) : (
                         <img
-                          src="/logo.webp"
+                          src={logo}
                           alt="AI"
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover scale-125 bg-blue-300"
                         />
                       )}
                     </div>
@@ -488,11 +489,11 @@ export function CreateProjectDialog({
 
                 {isChatLoading && (
                   <div className="flex gap-4 flex-row">
-                    <div className="shrink-0 h-8 w-8 rounded-full bg-muted flex items-center justify-center overflow-hidden border">
+                    <div className="shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center overflow-hidden border">
                       <img
-                        src="/logo.webp"
+                        src={logo}
                         alt="AI"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover scale-125 bg-blue-300"
                       />
                     </div>
                     <div className="px-4 py-3 rounded-2xl bg-muted rounded-tl-sm flex items-center gap-1">
